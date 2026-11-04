@@ -2,8 +2,8 @@
 
 Official downloads for software by **[The WAV Lab](https://thewavlab.com)** (Sounds Like Joe LLC).
 
-This repository holds **installers only**. Each product's files are attached to a
-release tagged `<product>-v<version>`; see **[Releases](../../releases)**.
+This repository holds installers and user manuals. Each product's installers are
+attached to a release tagged `<product>-v<version>`; see **[Releases](../../releases)**.
 
 ## Fractus Granular Processor
 
@@ -18,6 +18,7 @@ private beta testers, reviewers and preset designers.
 - macOS 12 or later, Apple Silicon only · Windows 10 or later, 64-bit
 - Installers are signed (Apple Developer ID and notarized on macOS; Sounds Like Joe LLC on Windows)
 - Downloads: releases tagged `fractus-v<version>`
+- **[User manual](https://thewavlab.github.io/The-WAV-Lab-Distro/fractus/manual/)**: read it online, with screenshots and search
 
 ## Patch Cable
 
