@@ -1,0 +1,1009 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fractus — User Manual</title>
+<meta name="description" content="The user manual for Fractus, the granular processor by The WAV Lab.">
+<link rel="stylesheet" href="style.css">
+<script>
+  // Before first paint, so a remembered theme never flashes the other one.
+  try { var t = localStorage.getItem("fractus-manual-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+</head>
+<body>
+<header class="topbar">
+  <button class="menu" type="button" aria-label="Contents" aria-expanded="false" aria-controls="sidebar">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
+  </button>
+  <a class="brand" href="#top"><span class="wordmark">FRACTUS</span><span class="sub">User Manual</span></a>
+  <span class="version">Version 0.9 public beta — manual revision 1.9, 4 November 2026</span>
+  <div class="search">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4 4"/></svg>
+    <input type="search" id="search" placeholder="Search the manual" autocomplete="off" aria-label="Search the manual">
+    <div class="results" id="results" role="listbox" hidden></div>
+  </div>
+  <button class="theme" type="button" aria-label="Switch between night and day">
+    <svg class="sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.5"/><path d="M10 1.5v2.5M10 16v2.5M1.5 10H4M16 10h2.5M4 4l1.8 1.8M14.2 14.2L16 16M4 16l1.8-1.8M14.2 5.8L16 4"/></svg>
+    <svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16 12.5A6.5 6.5 0 1 1 7.5 4a5.2 5.2 0 0 0 8.5 8.5z"/></svg>
+  </button>
+</header>
+
+<nav class="sidebar" id="sidebar" aria-label="Contents">
+  <ol><li><a href="#1-welcome">1. Welcome</a></li><li><a href="#2-installation-and-system-requirements">2. Installation and system requirements</a><ol><li><a href="#formats">Formats</a></li><li><a href="#requirements">Requirements</a></li><li><a href="#installing">Installing</a></li><li><a href="#where-to-find-fractus-in-your-host">Where to find Fractus in your host</a></li></ol></li><li><a href="#3-free-trial-activation-and-demo-mode">3. Free trial, activation and demo mode</a><ol><li><a href="#your-machine-code">Your machine code</a></li><li><a href="#14-day-free-trial">14-day free trial</a></li><li><a href="#demo-mode">Demo mode</a></li><li><a href="#activating-a-licence">Activating a licence</a></li></ol></li><li><a href="#4-quick-start">4. Quick start</a></li><li><a href="#5-how-fractus-works">5. How Fractus works</a><ol><li><a href="#the-signal-path">The signal path</a></li><li><a href="#four-ideas-that-explain-most-of-fractus">Four ideas that explain most of Fractus</a></li></ol></li><li><a href="#6-the-interface">6. The interface</a><ol><li><a href="#working-with-controls">Working with controls</a></li><li><a href="#ghosted-controls">Ghosted controls</a></li><li><a href="#window-size-and-theme">Window size and theme</a></li></ol></li><li><a href="#7-main-page">7. MAIN page</a><ol><li><a href="#7-1-the-display">7.1 The display</a></li><li><a href="#7-2-position-strip">7.2 Position strip</a></li><li><a href="#7-3-buffer">7.3 BUFFER</a></li><li><a href="#7-4-trigger">7.4 TRIGGER</a></li><li><a href="#7-5-grain">7.5 GRAIN</a></li><li><a href="#7-6-space">7.6 SPACE</a></li><li><a href="#7-7-character">7.7 CHARACTER</a></li><li><a href="#7-8-diffuser">7.8 DIFFUSER</a></li><li><a href="#7-9-reverb">7.9 REVERB</a></li><li><a href="#7-10-output-trim-the-clip-light-and-set">7.10 Output Trim, the clip light and SET</a></li></ol></li><li><a href="#8-modulation-page">8. MODULATION page</a><ol><li><a href="#8-1-the-matrix">8.1 The matrix</a></li><li><a href="#8-2-lfo-14">8.2 LFO 1–4</a></li><li><a href="#8-3-follower-envelope-follower">8.3 Follower (envelope follower)</a></li><li><a href="#8-4-random-1-and-2">8.4 Random 1 and 2</a></li><li><a href="#8-5-amp-envelope-as-a-source">8.5 Amp Envelope as a source</a></li></ol></li><li><a href="#9-advanced-page">9. ADVANCED page</a><ol><li><a href="#9-1-character-stages">9.1 Character stages</a></li><li><a href="#9-2-buffer-sample-manager">9.2 BUFFER (sample manager)</a></li><li><a href="#9-3-presets">9.3 Presets</a></li><li><a href="#9-4-midi">9.4 MIDI</a></li></ol></li><li><a href="#10-midi">10. MIDI</a><ol><li><a href="#10-1-midi-mode">10.1 MIDI Mode</a></li><li><a href="#10-2-amp-envelope">10.2 Amp Envelope</a></li><li><a href="#10-3-sustain-pedal">10.3 Sustain pedal</a></li><li><a href="#10-4-midi-reset-panic">10.4 MIDI Reset (panic)</a></li><li><a href="#10-5-keyswitch-mode">10.5 Keyswitch mode</a></li><li><a href="#10-6-midi-learn">10.6 MIDI Learn</a></li></ol></li><li><a href="#11-presets-sessions-and-the-frozen-buffer">11. Presets, sessions and the frozen buffer</a><ol><li><a href="#saving-with-your-session">Saving with your session</a></li><li><a href="#presets">Presets</a></li></ol></li><li><a href="#12-tips-and-techniques">12. Tips and techniques</a></li><li><a href="#13-things-that-may-surprise-you">13. Things that may surprise you</a></li><li><a href="#14-troubleshooting">14. Troubleshooting</a></li><li><a href="#15-credits-and-acknowledgements">15. Credits and acknowledgements</a></li></ol>
+  <p class="sidebar-foot">Questions and feedback<br><a href="mailto:info@thewavlab.com">info@thewavlab.com</a></p>
+</nav>
+
+<main id="top">
+  <div class="titleblock">
+    <h1>Fractus — User Manual</h1>
+    <p><strong>Granular Processor by The WAV Lab</strong></p><p>Version 0.9 public beta — manual revision 1.9, 4 November 2026</p><p>Questions, bug reports and beta feedback: <strong>info@thewavlab.com</strong></p>
+  </div>
+  
+<section data-chapter="contents" class="print-only"><h2 id="contents">Contents<a class="headerlink" href="#contents" title="Link to this section">#</a></h2>
+<ol>
+<li>Welcome</li>
+<li>Installation and system requirements</li>
+<li>Free trial, activation and demo mode</li>
+<li>Quick start</li>
+<li>How Fractus works</li>
+<li>The interface</li>
+<li>MAIN page</li>
+<li>MODULATION page</li>
+<li>ADVANCED page</li>
+<li>MIDI</li>
+<li>Presets, sessions and the frozen buffer</li>
+<li>Tips and techniques</li>
+<li>Things that may surprise you</li>
+<li>Troubleshooting</li>
+<li>Credits and acknowledgements</li>
+</ol>
+</section>
+<section data-chapter="1-welcome"><h2 id="1-welcome">1. Welcome<a class="headerlink" href="#1-welcome" title="Link to this section">#</a></h2>
+<p>Fractus is a granular processor. It continuously records the audio passing through it into a buffer. It then plays that recording back as a cloud of short overlapping fragments called <strong>grains</strong>. Each grain has its own position in the recording, pitch, direction, stereo placement and envelope. Change how grains are made and the result can be a subtle shimmer, a frozen pad, a stuttering rhythm or a dense wash of texture.</p>
+<p>After the grains, the signal passes through a <strong>Character</strong> stage (tape and converter-style colour), a <strong>diffuser</strong> that smooths grain edges, and a <strong>reverb</strong>. An 8-slot <strong>modulation matrix</strong> can move almost any control. Optional <strong>MIDI modes</strong> turn Fractus into a playable, pitch-tracking instrument without it ceasing to be an effect.</p>
+<p>The name comes from <em>fractus</em>, a species of ragged, broken cloud, from the Latin for "broken". Breaking sound apart is what Fractus does.</p>
+<p><strong>What sets Fractus apart</strong></p>
+<ul>
+<li><strong>Up to 256 grains at once.</strong> The hardware granular modules that inspired it were limited by small processors; Fractus is not.</li>
+<li><strong>A 30-second buffer</strong> you can freeze, save to a file, or load from one.</li>
+<li><strong>Per-grain stereo placement, reverse playback and pitch.</strong></li>
+<li><strong>Tempo sync</strong> of grain triggers, grain length, buffer length and modulation, phase-locked to your host's timeline.</li>
+<li><strong>Three clean-room reverbs</strong>, every parameter of which can be modulated.</li>
+<li><strong>Level-honest design.</strong> Density, grain size, the Character macro and reverb decay do not double as volume controls. The default patch sits within 1 dB of its own input, so bypassing it is not a level jump.</li>
+</ul>
+</section>
+<section data-chapter="2-installation-and-system-requirements"><h2 id="2-installation-and-system-requirements">2. Installation and system requirements<a class="headerlink" href="#2-installation-and-system-requirements" title="Link to this section">#</a></h2>
+<h3 id="formats">Formats<a class="headerlink" href="#formats" title="Link to this section">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Format</th>
+<th>macOS</th>
+<th>Windows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VST3</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>AAX (Pro Tools)</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Audio Unit (AU)</td>
+<td>Yes</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="requirements">Requirements<a class="headerlink" href="#requirements" title="Link to this section">#</a></h3>
+<ul>
+<li><strong>macOS:</strong> macOS 12 Monterey or later, <strong>Apple Silicon (M-series) only</strong>. Intel Macs are not supported.</li>
+<li><strong>Windows:</strong> Windows 10 or later, 64-bit. The installer will not run on older versions.</li>
+<li>A host that supports VST3, AAX or AU.</li>
+</ul>
+<h3 id="installing">Installing<a class="headerlink" href="#installing" title="Link to this section">#</a></h3>
+<p>Download the installer for your computer from the Fractus page at <strong>thewavlab.com/product/fractus/</strong>. The same installer is used for the trial and the full version; buying Fractus unlocks the copy you already have.</p>
+<p><strong>macOS</strong> (the <code>.pkg</code> installer)</p>
+<ol>
+<li><strong>Quit your DAW.</strong></li>
+<li>Double-click the installer. It is signed and notarized by Apple, so it opens without a security warning.</li>
+<li>Accept the licence agreement. All three formats (VST3, AAX, Audio Unit) are installed by default; to choose, click <strong>Customize</strong> on the Installation Type step.</li>
+<li>Enter your Mac password when asked. The plug-ins go into the system plug-in folders, so every user account on the Mac can use them.</li>
+</ol>
+<p><strong>Windows</strong> (the <code>Setup.exe</code> installer)</p>
+<ol>
+<li><strong>Quit your DAW.</strong> If Fractus is still loaded in a program, Setup stops and asks you to close it, because Windows cannot replace a plug-in that is in use.</li>
+<li>Run the installer and allow it to make changes when Windows asks. It is signed by Sounds Like Joe LLC.</li>
+<li>Accept the licence agreement, then choose <strong>Full</strong> (VST3 and AAX), <strong>VST3 only</strong> or <strong>AAX only</strong>.</li>
+</ol>
+<p>Installing again, or installing a newer version, replaces the old copy completely. To remove Fractus on Windows, use <strong>Settings &gt; Apps</strong>; on macOS, delete the files from the locations below.</p>
+<p>Fractus installs to the standard locations:</p>
+<ul>
+<li><strong>VST3:</strong> <code>/Library/Audio/Plug-Ins/VST3</code> (macOS), <code>C:\Program Files\Common Files\VST3</code> (Windows)</li>
+<li><strong>AAX:</strong> <code>/Library/Application Support/Avid/Audio/Plug-Ins</code> (macOS), <code>C:\Program Files\Common Files\Avid\Audio\Plug-Ins</code> (Windows)</li>
+<li><strong>AU:</strong> <code>/Library/Audio/Plug-Ins/Components</code></li>
+</ul>
+<p><strong>After installing or updating, fully quit and restart your DAW.</strong> Most hosts keep the old version loaded until they restart, even if you remove and re-insert the plugin.</p>
+<h3 id="where-to-find-fractus-in-your-host">Where to find Fractus in your host<a class="headerlink" href="#where-to-find-fractus-in-your-host" title="Link to this section">#</a></h3>
+<p>Fractus is an <strong>audio effect</strong>. It appears in your effect or insert list, not among instruments.</p>
+<ul>
+<li>It works on <strong>stereo tracks</strong>, and on <strong>mono tracks</strong> as a mono-in, stereo-out insert.</li>
+<li>In <strong>Logic Pro</strong> it is listed as a "MIDI-controlled effect" (music effect) so it can receive MIDI. You will find it in the Audio FX slots under <strong>Audio Units &gt; The WAV Lab</strong>.</li>
+<li>In <strong>Pro Tools</strong> it appears under the WAV Lab category for both mono and stereo tracks.</li>
+</ul>
+<p><strong>GarageBand:</strong> Fractus loads directly, with no security prompt, and shares its presets and licence with your other music software.</p>
+</section>
+<section data-chapter="3-free-trial-activation-and-demo-mode"><h2 id="3-free-trial-activation-and-demo-mode">3. Free trial, activation and demo mode<a class="headerlink" href="#3-free-trial-activation-and-demo-mode" title="Link to this section">#</a></h2>
+<figure><a class="zoom" href="images/licence.png" aria-label="Open full size: The licence panel, not yet activated. The panel numbers its own three steps."><img alt="The licence panel, not yet activated. The panel numbers its own three steps." src="images/licence.png" width="1156" height="720" loading="lazy"></a><figcaption>The licence panel. Steps 1 to 3 are numbered in the panel itself; the trial and buy buttons are at the bottom.</figcaption></figure>
+<p>The two pages you'll use are <strong>thewavlab.com/fractus/trial/</strong> (the free trial) and <strong>thewavlab.com/fractus/unlock/</strong> (unlocking a purchase and resetting your computers). The buttons in the licence panel open them for you.</p>
+<p>Fractus never connects to the internet. Unlocking it is a copy-and-paste between the plugin and a page on our website, so it also works on a studio computer that is never online: take the machine code to any computer with a web browser.</p>
+<h3 id="your-machine-code">Your machine code<a class="headerlink" href="#your-machine-code" title="Link to this section">#</a></h3>
+<p>Click <strong>LICENCE</strong> in the top-right corner of the Fractus window. The panel shows this computer's <strong>machine code</strong>, for example <code>FRCT-7QK2-M9XD-4HTA-P3RN</code>, with a <strong>Copy</strong> button. Each computer has its own code. The code never uses the letters I, L, O or U, so it can't be misread.</p>
+<p>The word in the corner tells you the licence state at a glance: <strong>DEMO</strong> before a trial or after it ends, <strong>TRIAL 9D</strong> during a trial (the days left), and <strong>LICENCE</strong> once Fractus is bought.</p>
+<h3 id="14-day-free-trial">14-day free trial<a class="headerlink" href="#14-day-free-trial" title="Link to this section">#</a></h3>
+<ol>
+<li>In the licence panel, click <strong>Start 14-Day Trial</strong>. The trial page opens in your web browser.</li>
+<li>Paste your machine code and click <strong>Get Trial Code</strong>. You don't need an account or an email address.</li>
+<li>Copy the response code the page shows, paste it into the licence panel and click <strong>Unlock</strong>.</li>
+<li>Fractus runs fully, with no interruptions, for 14 days. The licence panel shows how many days are left.</li>
+</ol>
+<p>Each computer can have one trial. Reinstalling Fractus doesn't start a new one.</p>
+<h3 id="demo-mode">Demo mode<a class="headerlink" href="#demo-mode" title="Link to this section">#</a></h3>
+<p>Before a trial starts, and after it ends, Fractus runs in <strong>demo mode</strong>. It is fully functional, but every 30 seconds the output fades to silence for a fraction of a second. The first dropout comes 30 seconds after the plugin starts.</p>
+<h3 id="activating-a-licence">Activating a licence<a class="headerlink" href="#activating-a-licence" title="Link to this section">#</a></h3>
+<p>When you buy Fractus, your <strong>licence key</strong> is emailed to you.</p>
+<ol>
+<li>Open the licence panel and copy your machine code.</li>
+<li>Go to the <strong>unlock page</strong>, <strong>thewavlab.com/fractus/unlock/</strong> (or click <strong>Open Unlock Page</strong> in the licence panel). Enter your licence key and machine code, then click <strong>Unlock</strong>.</li>
+<li>Copy the response code, paste it into the licence panel and click <strong>Unlock</strong>. You can do this during or after your trial.</li>
+</ol>
+<p>Fractus is now unlocked on that computer for good. The licence panel and the About box show the licence holder's name.</p>
+<p><strong>A licence covers two computers.</strong> To move Fractus to a new computer, or after reinstalling your operating system (which can change the machine code), use <strong>Reset my computers</strong> on the unlock page. You can do this once a month, then unlock the new machine. If you need more resets, contact support.</p>
+<p><strong>Lost the unlock?</strong> Enter your key and the same machine code on the unlock page again. You'll get the same response code, and it doesn't use up one of your two computers.</p>
+<p><strong>Instances that were already open when you unlocked</strong> stay in demo mode until you reload them or reopen the session; the licence panel reminds you after a successful unlock. New instances are unlocked straight away.</p>
+<p>If a code is refused, the panel says why: a code for a different computer, an expired trial code, a computer clock set to the wrong date, or a code that was only partly copied. Copy the whole code, which starts with <code>FRACTUS1-</code>; line breaks added by an email program don't matter.</p>
+</section>
+<section data-chapter="4-quick-start"><h2 id="4-quick-start">4. Quick start<a class="headerlink" href="#4-quick-start" title="Link to this section">#</a></h2>
+<ol>
+<li><strong>Insert Fractus</strong> on a track with some sustained or melodic material: a pad, a vocal, a guitar part.</li>
+<li><strong>Play the track.</strong> Out of the box you will hear a gentle granular shimmer with a touch of reverb. The waveform in the display shows what Fractus has recorded, and the dots moving across it are the grains.</li>
+<li><strong>Raise Jitter.</strong> Grains now pick positions scattered across the buffer, and the sound turns into a cloud.</li>
+<li><strong>Move Position.</strong> It sets how far back in time grains read. The highlighted band in the display follows it.</li>
+<li><strong>Change Pitch.</strong> Try +12 or −12 semitones.</li>
+<li><strong>Change Grain Size and Density.</strong> Short grains at high density make fizz and texture. Long grains at low density make overlapping echoes.</li>
+<li><strong>Press Freeze.</strong> Recording stops and the display goes still. The grains now play from what is held in the buffer, however the input changes.</li>
+<li><strong>Turn up Character</strong> to add grit and lo-fi colour.</li>
+</ol>
+<p>To get back to the start, reload the plugin or load the default preset.</p>
+</section>
+<section data-chapter="5-how-fractus-works"><h2 id="5-how-fractus-works">5. How Fractus works<a class="headerlink" href="#5-how-fractus-works" title="Link to this section">#</a></h2>
+<h3 id="the-signal-path">The signal path<a class="headerlink" href="#the-signal-path" title="Link to this section">#</a></h3>
+<pre><code>input → BUFFER → GRAIN ENGINE → (Grain Mix) → CHARACTER → LIMITER → DIFFUSER → REVERB → OUTPUT TRIM → output
+</code></pre>
+<ol>
+<li><strong>Buffer.</strong> Your audio is recorded continuously into a stereo buffer up to 30 seconds long. Recording pauses while Freeze is on.</li>
+<li><strong>Grain engine.</strong> Grains are started ("triggered") at a rate you choose. Each one plays a short piece of the buffer through an envelope, with its own pitch, direction and pan. Fractus balances the level as grains overlap, so the overall loudness stays steady.</li>
+<li><strong>Grain Mix</strong> blends your original, unprocessed input back in at this point.</li>
+<li><strong>Character</strong> adds saturation, band-limiting, sample-rate reduction and bit-crushing. It colours what is read <em>out</em> of the buffer and never touches what is stored.</li>
+<li><strong>Limiter</strong> is a warm soft limiter that catches peaks before they reach the diffuser and reverb. It leaves everything below about −1.5 dBFS untouched.</li>
+<li><strong>Diffuser</strong> smooths and blurs grain edges.</li>
+<li><strong>Reverb:</strong> Plate, FDN or Early Reflections.</li>
+<li><strong>Output Trim</strong> is a final gain adjustment.</li>
+</ol>
+<h3 id="four-ideas-that-explain-most-of-fractus">Four ideas that explain most of Fractus<a class="headerlink" href="#four-ideas-that-explain-most-of-fractus" title="Link to this section">#</a></h3>
+<ul>
+<li><strong>Position is a place in time, measured back from "now".</strong> 0% is the newest audio and 100% is the oldest the buffer holds. Position and Jitter are percentages of the buffer, so if you change Buffer Length, the same Position points at a different moment.</li>
+<li><strong>Overlap is what you hear.</strong> Overlap is how many grains sound at once, roughly <em>Grain Size × Density</em>. At low overlap you hear individual grains. At high overlap they fuse into a continuous texture.</li>
+<li><strong>Grains are set when they start.</strong> Position, Jitter, Pitch, Pan, Scatter, Grain Shape and Reverse are fixed for each grain at the moment it starts. Moving those controls, by hand or by modulation, changes the next grains and never clicks the ones already playing.</li>
+<li><strong>Everything stays in the recorded region.</strong> A grain never reads past the newest audio or wraps round to the oldest. If there is not room for a grain at its full length, it is shortened with a proper fade rather than allowed to click.</li>
+</ul>
+</section>
+<section data-chapter="6-the-interface"><h2 id="6-the-interface">6. The interface<a class="headerlink" href="#6-the-interface" title="Link to this section">#</a></h2>
+<figure><a class="zoom" href="images/interface.png" aria-label="Open full size: The Fractus window with the page tabs, preset controls and corner marked"><img alt="The Fractus window with the page tabs, preset controls and corner marked" src="images/interface.png" width="1156" height="720" loading="lazy"></a></figure>
+<ol class="key">
+<li><strong>Page tabs:</strong> MAIN, MODULATION and ADVANCED.</li>
+<li><strong>Preset controls:</strong> previous, the preset name (click it to browse), next, and SAVE.</li>
+<li><strong>Corner:</strong> About (i), the day/night theme toggle, and LICENCE (it reads DEMO, TRIAL or LICENCE).</li>
+</ol>
+<p>Fractus has <strong>three pages</strong>, chosen with the tabs at the top of the window:</p>
+<ul>
+<li><strong>MAIN:</strong> the sound. Buffer, triggering, grains, space, Character, diffuser and reverb, plus the display.</li>
+<li><strong>MODULATION:</strong> the modulation matrix and its sources (four LFOs, an envelope follower, two random generators).</li>
+<li><strong>ADVANCED:</strong> Character's five stages, MIDI, and the buffer's save and load functions.</li>
+<li><strong>The top bar</strong> also holds the preset controls: previous, the preset name (click it to browse), next, and SAVE.</li>
+</ul>
+<p>The <strong>top-right corner</strong> holds <strong>LICENCE</strong> (machine code, trial and unlock), the <strong>day/night theme</strong> toggle and <strong>About</strong>.</p>
+<h3 id="working-with-controls">Working with controls<a class="headerlink" href="#working-with-controls" title="Link to this section">#</a></h3>
+<ul>
+<li><strong>Drag</strong> a knob or slider to change it.</li>
+<li><strong>Double-click the value</strong> under a control (the number, not the knob) to type a value, then press Return. Type in the units shown: "35" on a percentage control means 35%. Decimals are accepted and rounded to the nearest legal value. Text that isn't a number is ignored and the control keeps its value.</li>
+<li><strong>Right-click</strong> any control for <strong>MIDI Learn</strong> (see <a href="#10-midi">Chapter 10</a>).</li>
+<li><strong>Every control can be automated</strong> in your DAW, including typed values, which record like any other change.</li>
+</ul>
+<h3 id="ghosted-controls">Ghosted controls<a class="headerlink" href="#ghosted-controls" title="Link to this section">#</a></h3>
+<p>Some controls appear <strong>dimmed</strong> at times. A dimmed control is <em>not</em> disabled: it still works and can still be automated. It is dimmed because another setting is currently cancelling its effect, and the thing to change is usually close by.</p>
+<figure><a class="zoom" href="images/ghosting.png" aria-label="Open full size: Grain Size Sync off, then on: whichever of Size and Division is in charge stays bright, the other dims"><img alt="Grain Size Sync off, then on: whichever of Size and Division is in charge stays bright, the other dims" src="images/ghosting.png" width="588" height="154" loading="lazy"></a><figcaption>Grain Size Sync switches which control sets the grain length. Off, Size is live and Division dims; on, Division is live and Size dims.</figcaption></figure>
+<p>Examples:</p>
+<ul>
+<li><strong>Grain Size</strong> dims when Grain Size Sync is on, because the Division sets the length instead.</li>
+<li><strong>Density</strong> dims in Sync trigger mode, where the Trigger Division sets the rate. It also dims when Max Grains is limiting the rate (see <a href="#13-things-that-may-surprise-you">Chapter 13</a>).</li>
+<li><strong>Character's five stages</strong> dim while the Character macro is at zero. The macro dims if all five stages are at zero.</li>
+<li><strong>The MIDI controls</strong> dim while MIDI Mode is Off.</li>
+<li>A <strong>matrix slot's</strong> Destination and Depth dim while its Source is None.</li>
+</ul>
+<h3 id="window-size-and-theme">Window size and theme<a class="headerlink" href="#window-size-and-theme" title="Link to this section">#</a></h3>
+<p>Drag the window's corner to resize. Everything scales together. The <strong>sun/moon</strong> icon switches between the <strong>night</strong> and <strong>day</strong> themes.</p>
+<figure><a class="zoom" href="images/main-day.png" aria-label="Open full size: The MAIN page in the day theme"><img alt="The MAIN page in the day theme" src="images/main-day.png" width="1156" height="720" loading="lazy"></a><figcaption>The day theme. The display stays dark in both themes.</figcaption></figure>
+<p>Your theme choice is saved with the session, and loading a preset never changes it.</p>
+</section>
+<section data-chapter="7-main-page"><h2 id="7-main-page">7. MAIN page<a class="headerlink" href="#7-main-page" title="Link to this section">#</a></h2>
+<p>The MAIN page reads left to right in signal order: <strong>Buffer and Trigger | Grain | Space and Character | Diffuser and Reverb</strong>, with the display across the top.</p>
+<figure><a class="zoom" href="images/main.png" aria-label="Open full size: The MAIN page with each area numbered"><img alt="The MAIN page with each area numbered" src="images/main.png" width="1156" height="720" loading="lazy"></a></figure>
+<ol class="key">
+<li><strong>The display</strong> (<a href="#7-1-the-display">7.1</a>)</li>
+<li><strong>Position strip</strong> (<a href="#7-2-position-strip">7.2</a>)</li>
+<li><strong>Output Trim and SET</strong> (<a href="#7-10-output-trim-the-clip-light-and-set">7.10</a>)</li>
+<li><strong>Clip light</strong> and output meter (<a href="#7-10-output-trim-the-clip-light-and-set">7.10</a>)</li>
+<li><strong>BUFFER</strong> (<a href="#7-3-buffer">7.3</a>)</li>
+<li><strong>TRIGGER</strong> (<a href="#7-4-trigger">7.4</a>)</li>
+<li><strong>GRAIN</strong> (<a href="#7-5-grain">7.5</a>)</li>
+<li><strong>SPACE</strong> (<a href="#7-6-space">7.6</a>)</li>
+<li><strong>CHARACTER</strong>, with the Limiter (<a href="#7-7-character">7.7</a>)</li>
+<li><strong>DIFFUSER</strong> (<a href="#7-8-diffuser">7.8</a>)</li>
+<li><strong>REVERB</strong> (<a href="#7-9-reverb">7.9</a>)</li>
+</ol>
+<h3 id="7-1-the-display">7.1 The display<a class="headerlink" href="#7-1-the-display" title="Link to this section">#</a></h3>
+<p>The display shows what the grains are reading.</p>
+<figure><a class="zoom" href="images/display.png" aria-label="Open full size: The display while Fractus is playing: the waveform, the highlighted Position band and the grain cloud"><img alt="The display while Fractus is playing: the waveform, the highlighted Position band and the grain cloud" src="images/display.png" width="1124" height="242" loading="lazy"></a><figcaption>Plucked notes in the buffer, newest at the left. The lighter band is Position ± Jitter; the points are grains, with faint tails showing their direction.</figcaption></figure>
+<ul>
+<li><strong>The waveform</strong> is the contents of the buffer, <strong>before any processing</strong>: Character, the diffuser and the reverb never appear in it. The label <em>BUFFER · PRE-CHARACTER</em> is a reminder of this. <strong>The newest audio is at the left</strong> and older audio runs to the right, matching the Position strip below.</li>
+<li><strong>The dimmed region</strong> is the part of the buffer that has not been recorded yet. It appears after inserting the plugin and after loading or reloading.</li>
+<li><strong>The highlighted band</strong> is Position ± Jitter, the region grains are chosen from.</li>
+<li><strong>Grains</strong> are the points of light. Horizontal position is where each grain is reading. Vertical position is its <strong>pan</strong>, from left at the top to right at the bottom. Brightness follows each grain's envelope. <strong>Each grain trails a faint tail</strong> back to where it started: forward grains trail one way and reverse grains the other.</li>
+<li><strong>When Freeze is on,</strong> the waveform stops moving.</li>
+<li><strong>At very short buffer lengths</strong> (below about a tenth of a second), the waveform fades out and only the grains remain.</li>
+<li><strong>The output meter</strong> runs down the display's right edge, next to the <strong>Output Trim</strong> slider. The small square at its top is the <strong>clip light</strong> (<a href="#7-10-output-trim-the-clip-light-and-set">section 7.10</a>).</li>
+</ul>
+<h3 id="7-2-position-strip">7.2 Position strip<a class="headerlink" href="#7-2-position-strip" title="Link to this section">#</a></h3>
+<p>The slider directly under the display is <strong>Position</strong>. It shares the display's horizontal axis, so dragging it slides the highlighted band.</p>
+<h3 id="7-3-buffer">7.3 BUFFER<a class="headerlink" href="#7-3-buffer" title="Link to this section">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Length</strong></td>
+<td>How much recent audio the buffer holds, from 0.05 s to 30 s. Default 4 s.</td>
+</tr>
+<tr>
+<td><strong>Sync</strong></td>
+<td>Sets the length in bars from your host's tempo and time signature instead of in seconds.</td>
+</tr>
+<tr>
+<td><strong>Bars</strong></td>
+<td>The synced length: 1/4 bar to 16 bars. Default 2 bars (4 seconds at 120 bpm in 4/4).</td>
+</tr>
+<tr>
+<td><strong>Freeze</strong></td>
+<td>Stops recording. Grains play from whatever the buffer holds, whatever the input does.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>About the buffer</strong>
+- It starts <strong>empty</strong> when the plugin loads and fills over one buffer length. During that time grains read only the audio that exists, so there is sound straight away.
+- <strong>Freeze</strong> is the headline feature. Freeze a chord, a word or a hit, then shape it with every other control.
+- A frozen buffer is <strong>saved with your session</strong> (<a href="#11-presets-sessions-and-the-frozen-buffer">Chapter 11</a>).
+- Changing the <strong>audio buffer size</strong> in your DAW does not lose recorded or frozen audio. Changing the <strong>sample rate</strong> empties the buffer (see <a href="#13-things-that-may-surprise-you">Chapter 13</a>).
+- Buffer Length is deliberately <strong>not</strong> a modulation destination, because resizing a buffer while it is being read would glitch.</p>
+<h3 id="7-4-trigger">7.4 TRIGGER<a class="headerlink" href="#7-4-trigger" title="Link to this section">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Mode</strong></td>
+<td><strong>Internal:</strong> a steady clock at the Density rate. <strong>Sync:</strong> grains land on your host's note grid. <strong>Random:</strong> grains arrive at random times whose average rate is set by Density.</td>
+</tr>
+<tr>
+<td><strong>Division</strong></td>
+<td>The note value used in Sync mode, from 1/1 to 1/64, including dotted and triplet values. Default 1/16.</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Sync mode locks to the beat.</strong> Grains land on the actual grid positions, on the same beats each time a loop repeats, and after you jump to a new position.</li>
+<li><strong>With the transport stopped,</strong> Sync mode keeps running at the tempo-derived rate, so you can audition while stopped.</li>
+<li><strong>Random mode</strong> clusters and thins naturally, as a real cloud does. It is a true random process, not a regular clock with wobble added.</li>
+<li>The Division list is ordered from longest to shortest. Turning the control one way always makes the interval shorter.</li>
+</ul>
+<h3 id="7-5-grain">7.5 GRAIN<a class="headerlink" href="#7-5-grain" title="Link to this section">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Size</strong></td>
+<td>Grain length, from 1 ms to 4000 ms. Default 80 ms. The most useful range is roughly 1–200 ms.</td>
+</tr>
+<tr>
+<td><strong>Size Sync / Division</strong></td>
+<td>Sets grain length as a note value instead of milliseconds.</td>
+</tr>
+<tr>
+<td><strong>Density</strong></td>
+<td>How many grains start per second in Internal and Random modes, from 0.1 to 1000 Hz. Default 40 Hz.</td>
+</tr>
+<tr>
+<td><strong>Pitch</strong></td>
+<td>Transposition in semitones, from −48 to +48. Grain <em>length</em> is unchanged, so this is pitch-shifting without time-stretching.</td>
+</tr>
+<tr>
+<td><strong>Reverse</strong></td>
+<td>The chance that each grain plays backwards, from 0% (all forward) to 100% (all reversed).</td>
+</tr>
+<tr>
+<td><strong>Shape</strong></td>
+<td>Grain envelope. 0% is a square (boxcar) window, 50% a triangle and 100% a smooth Hann bell. The small picture above the control shows the current shape.</td>
+</tr>
+<tr>
+<td><strong>Max Grains</strong></td>
+<td>The most grains that can sound at once, from 1 to 256. Default 32.</td>
+</tr>
+<tr>
+<td><strong>Grain Mix</strong></td>
+<td>Blend between your dry input (0%) and the grains (100%).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Size.</strong> The long end of the range is there for tempo-synced grains: a synced whole note is 4 seconds at 60 bpm. Grains longer than the trigger interval overlap into a continuous sound, while grains shorter than it leave gaps, which is how you get rhythmic chopping.</p>
+<p><strong>Reverse</strong> plays the <strong>same stretch of audio backwards</strong>, like backward tape. It does not read into older audio. Put Position on a drum hit and reverse grains swell <em>into</em> the hit. Settings in between give a mixed cloud with the occasional backward grain.</p>
+<p><strong>Max Grains</strong> is a CPU budget. Past roughly 30 to 60 overlapping grains the texture stops changing and only the CPU meter moves, so set it for the character you want rather than turning it up on principle. A full 16-note chord with half-second grains reaches 256.</p>
+<p><strong>Max Grains limits Density.</strong> When Density × Size would need more grains than Max Grains allows, grains keep their full length and simply arrive less often. Density dims, and its readout shows the rate actually being delivered. In Sync mode the grid thins evenly instead (every 2nd, 3rd or 4th point) and the Division dims. Raise Max Grains to get the full density back.</p>
+<p><strong>Grain Mix</strong> brings the dry signal in <em>before</em> Character, so Character colours the dry too. In the gated MIDI modes, the dry is silenced along with the grains when no note is held.</p>
+<h3 id="7-6-space">7.6 SPACE<a class="headerlink" href="#7-6-space" title="Link to this section">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Jitter</strong></td>
+<td>Random variation around Position, as a percentage of the buffer.</td>
+</tr>
+<tr>
+<td><strong>Scatter</strong></td>
+<td>Random stereo placement of each grain around Pan. At 0% every grain sits at Pan. At 100% grains spread across the whole stereo field.</td>
+</tr>
+<tr>
+<td><strong>Pan</strong></td>
+<td>Where the grain cloud is centred in the stereo field.</td>
+</tr>
+</tbody>
+</table>
+<p>The two pairs mirror each other:</p>
+<ul>
+<li><strong>Position</strong> is where grains read in the buffer, and <strong>Jitter</strong> randomises it.</li>
+<li><strong>Pan</strong> is where grains sit in the stereo field, and <strong>Scatter</strong> randomises it.</li>
+</ul>
+<p>Pan is fixed for each grain when it starts, so an LFO on Pan does not sweep the output. It lays grains down at moving positions, leaving a <em>trail</em> across the stereo field, which a track's own pan control cannot do.</p>
+<h3 id="7-7-character">7.7 CHARACTER<a class="headerlink" href="#7-7-character" title="Link to this section">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Amount</strong></td>
+<td>The Character macro, from 0% (clean) to 100% (maximum lo-fi).</td>
+</tr>
+<tr>
+<td><strong>STAGES</strong></td>
+<td>Jumps to the ADVANCED page, where you set how far each of the five stages goes.</td>
+</tr>
+<tr>
+<td><strong>Warm/Drive</strong></td>
+<td>Warmth, 0–100%. Above 0% it adds gentle, asymmetric saturation (the even harmonics of tube or tape) to the whole sound, and drives the limiter harder. The amount follows the knob rather than how loud your material is, and the level is matched afterwards, so it is not a volume control. At 0% the sound is untouched. Dims while the Limiter is off.</td>
+</tr>
+<tr>
+<td><strong>Limiter</strong></td>
+<td>Switches the soft limiter on or off. On by default.</td>
+</tr>
+</tbody>
+</table>
+<p>Character is a <strong>settings control, not a wet/dry blend</strong>. Turning it up pushes every stage further: more drive, narrower bandwidth, lower sample rate and fewer bits, the way a cheaper converter degrades sound. At 0% the stage is completely transparent. It is <strong>loudness-compensated</strong>, so turning it up changes the tone, not the volume. Character never alters what is stored in the buffer: turn it back down and the clean material is still there.</p>
+<p><strong>The Limiter sits in the Character section but is not part of Character.</strong> Character at 0% does not switch it off, and the Limiter does not care where Character is. It is a soft limiter, not a brick wall: peaks are rounded off just below 0 dBFS with a gentle, slightly asymmetric curve that adds a little warmth, and anything below about −1.5 dBFS passes through exactly as it was. It is there for patches where grains stack up and add like copies of each other (low Jitter, Position near 0, no pitch shift), which can climb well above the input. Switched off, the stage is removed completely.</p>
+<h3 id="7-8-diffuser">7.8 DIFFUSER<a class="headerlink" href="#7-8-diffuser" title="Link to this section">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Mix</strong></td>
+<td>How much diffusion is applied. Default 35%.</td>
+</tr>
+<tr>
+<td><strong>Feedback</strong></td>
+<td>Feeds the diffuser's output back into itself for longer, smeared tails.</td>
+</tr>
+<tr>
+<td><strong>Crossfeed</strong></td>
+<td>Blends left and right inside the diffuser, merging the two sides.</td>
+</tr>
+</tbody>
+</table>
+<p>The diffuser softens grain edges and blurs the cloud without changing its tone. Its feedback stays inside the diffuser and reverb and never reaches the recording buffer.</p>
+<h3 id="7-9-reverb">7.9 REVERB<a class="headerlink" href="#7-9-reverb" title="Link to this section">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Type</strong></td>
+<td><strong>Plate:</strong> dense and smooth. <strong>FDN:</strong> a spacious room or hall. <strong>Early Reflections:</strong> a short space with no long tail.</td>
+</tr>
+<tr>
+<td><strong>Decay</strong></td>
+<td>Tail length.</td>
+</tr>
+<tr>
+<td><strong>Pre-Delay</strong></td>
+<td>Gap before the reverb begins, from 0 to 250 ms.</td>
+</tr>
+<tr>
+<td><strong>Damping</strong></td>
+<td>Darkens the tail.</td>
+</tr>
+<tr>
+<td><strong>Size</strong></td>
+<td>Size of the modelled space.</td>
+</tr>
+<tr>
+<td><strong>Mix</strong></td>
+<td>How much reverb you hear. Default 25%.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Decay controls length, not loudness:</strong> a long tail is no louder than a short one. Damping darkens the tail and so makes it a little quieter. Every reverb control, including Type, can be modulated. Character's Reverb Tone stage also darkens the reverb as Character rises.</p>
+<h3 id="7-10-output-trim-the-clip-light-and-set">7.10 Output Trim, the clip light and SET<a class="headerlink" href="#7-10-output-trim-the-clip-light-and-set" title="Link to this section">#</a></h3>
+<p><strong>Output Trim</strong> is a vertical slider inside the display, from −12 to +12 dB. Use it on hot or heavily compressed sources: a grain cloud can peak a few dB above the original even at the same average level.</p>
+<p><strong>The clip light</strong> at the top of the output meter turns red when any output sample goes over 0 dBFS, and <strong>stays lit until you click it</strong>. It reads the final output, after the diffuser, the reverb and Output Trim, so it can light even with the Limiter on: those stages come after the Limiter and can still add level.</p>
+<p><strong>SET</strong>, under the Trim slider, sets Output Trim so the loudest peak since the clip light was last cleared lands at <strong>−1 dBFS</strong>. It raises the trim as well as lowering it, within the slider's ±12 dB, and clears the clip light. Play the loudest part of your material, then press SET. The light and SET only measure while the plugin window is open.</p>
+</section>
+<section data-chapter="8-modulation-page"><h2 id="8-modulation-page">8. MODULATION page<a class="headerlink" href="#8-modulation-page" title="Link to this section">#</a></h2>
+<h3 id="8-1-the-matrix">8.1 The matrix<a class="headerlink" href="#8-1-the-matrix" title="Link to this section">#</a></h3>
+<p>Eight slots, each with a <strong>Source</strong>, a <strong>Destination</strong> and a <strong>Depth</strong>:</p>
+<figure><a class="zoom" href="images/modulation.png" aria-label="Open full size: The MODULATION page with three routes set up"><img alt="The MODULATION page with three routes set up" src="images/modulation.png" width="1156" height="720" loading="lazy"></a><figcaption>Three routes: LFO 1 → Grain Size, Random 1 → Pitch, and Follower → Density.</figcaption></figure>
+<ol class="key">
+<li><strong>Source</strong> of slot 1: LFO 1.</li>
+<li><strong>Destination:</strong> Grain Size.</li>
+<li><strong>Depth:</strong> +35%. The slider is centred at zero; left is negative.</li>
+<li><strong>Value:</strong> the depth as a number, then the destination's live value (here, the grain size the LFO is producing right now).</li>
+<li><strong>An unused slot.</strong> With Source set to None, its Destination and Depth dim.</li>
+<li><strong>LFO 1:</strong> Rate, Shape (Triangle here), Sync and Division.</li>
+<li><strong>Random 1:</strong> Rate, Slew, Sync and Division.</li>
+<li><strong>Follower:</strong> Attack, Release and Gain.</li>
+</ol>
+<ul>
+<li><strong>Source:</strong> None, LFO 1–4, Follower, Random 1–2 or Amp Envelope.</li>
+<li><strong>Destination:</strong> 27 controls, including Grain Size, Density, Pitch, Position, Jitter, Pan, Scatter, Grain Shape, Max Grains, Reverse, Grain Mix, every diffuser and reverb control, Character and its five stages, Output Trim, and the Limiter's Warm/Drive.</li>
+<li><strong>Depth:</strong> −100% to +100%. A negative depth inverts the source.</li>
+</ul>
+<p><strong>How modulation behaves</strong>
+- <strong>Modulation is added on top of the control's own setting.</strong> The knob keeps your setting and the modulation moves the sound around it. Because the knob itself is never moved, <strong>modulation never fights your DAW automation</strong>: automation sets the base and modulation moves it.
+- <strong>A depth of 100% sweeps the destination's full range.</strong> Modulation follows the control's own curve, so modulating Grain Size behaves the way the knob does under your hand.
+- <strong>Slots add together.</strong> Two slots aimed at the same destination combine, and equal but opposite depths cancel.
+- <strong>One source, several destinations.</strong> Aim one LFO at two controls with opposite depths and they move against each other.
+- Each row shows the destination's <strong>live value</strong>, and a coloured <strong>ring</strong> appears on the destination control on every page.</p>
+<figure><a class="zoom" href="images/mod-rings.png" aria-label="Open full size: Rings on Size, Density and Pitch"><img alt="Rings on Size, Density and Pitch" src="images/mod-rings.png" width="204" height="252" loading="lazy"></a></figure>
+<p><em>The rings outside Size (blue, LFO 1), Density (warm, Follower) and Pitch (pink, Random 1) show modulation at a glance.</em>
+- Colour identifies the source: blues for the LFOs, pinks for the randoms, a warm colour for the Follower and a pale colour for the Amp Envelope. The source's name always appears alongside.</p>
+<p><strong>Modulation updates once per audio block.</strong> At common buffer sizes that is about 90 updates a second, which is plenty for grain parameters. They are set when each grain starts anyway. At very large host buffers (2048 samples and above), fast LFO rates above about 20 Hz lose accuracy.</p>
+<h3 id="8-2-lfo-14">8.2 LFO 1–4<a class="headerlink" href="#8-2-lfo-14" title="Link to this section">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rate</strong></td>
+<td>0.01 to 20 Hz.</td>
+</tr>
+<tr>
+<td><strong>Shape</strong></td>
+<td>Sine, Triangle, Saw Up, Saw Down or Square. The icon shows the shape.</td>
+</tr>
+<tr>
+<td><strong>Sync</strong></td>
+<td>Locks the LFO to host tempo.</td>
+</tr>
+<tr>
+<td><strong>Division</strong></td>
+<td>The synced cycle length, as a note value.</td>
+</tr>
+</tbody>
+</table>
+<p>Synced LFOs lock to your host's timeline and restart in the same place each time a loop repeats. With the transport stopped they keep running at the tempo-derived rate.</p>
+<h3 id="8-3-follower-envelope-follower">8.3 Follower (envelope follower)<a class="headerlink" href="#8-3-follower-envelope-follower" title="Link to this section">#</a></h3>
+<p>The Follower tracks the level of Fractus's <strong>input</strong> and turns it into a modulation signal from 0 to 1.</p>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Attack</strong></td>
+<td>How quickly the Follower rises, from 0.1 ms to 2 s.</td>
+</tr>
+<tr>
+<td><strong>Release</strong></td>
+<td>How quickly it falls, from 0.1 ms to 2 s.</td>
+</tr>
+<tr>
+<td><strong>Gain</strong></td>
+<td>Boosts quiet sources so they reach the full range, from 0.1× to 16×.</td>
+</tr>
+</tbody>
+</table>
+<p>The Follower always listens to the input, never to Fractus's own output. That prevents runaway feedback loops.</p>
+<p><strong>Try:</strong> Follower → Density, so louder playing makes a denser cloud. Or Follower → Reverb Mix at negative depth, which "ducks" the reverb while you play.</p>
+<h3 id="8-4-random-1-and-2">8.4 Random 1 and 2<a class="headerlink" href="#8-4-random-1-and-2" title="Link to this section">#</a></h3>
+<p>Sample-and-hold random generators.</p>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rate</strong></td>
+<td>How often a new random value is chosen, from 0.01 to 50 Hz.</td>
+</tr>
+<tr>
+<td><strong>Sync / Division</strong></td>
+<td>Locks the rate to host tempo.</td>
+</tr>
+<tr>
+<td><strong>Slew</strong></td>
+<td>0% is stepped: each value jumps. Higher settings glide smoothly between values.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Synced random generators repeat each time a loop repeats</strong>, so a random pattern becomes part of your patch. Unsynced ones never repeat.</p>
+<h3 id="8-5-amp-envelope-as-a-source">8.5 Amp Envelope as a source<a class="headerlink" href="#8-5-amp-envelope-as-a-source" title="Link to this section">#</a></h3>
+<p>In the MIDI modes, the note's amplitude envelope (<a href="#10-midi">Chapter 10</a>) can also drive any destination. Try it on Reverb Mix or Character, so each note blooms as it plays.</p>
+</section>
+<section data-chapter="9-advanced-page"><h2 id="9-advanced-page">9. ADVANCED page<a class="headerlink" href="#9-advanced-page" title="Link to this section">#</a></h2>
+<figure><a class="zoom" href="images/advanced.png" aria-label="Open full size: The ADVANCED page with each group numbered"><img alt="The ADVANCED page with each group numbered" src="images/advanced.png" width="1156" height="720" loading="lazy"></a></figure>
+<ol class="key">
+<li><strong>Character</strong>, repeated from MAIN (<a href="#9-1-character-stages">9.1</a>).</li>
+<li><strong>Character stages:</strong> Saturation, Band Limit, Decimate, Bit Crush and Reverb Tone (<a href="#9-1-character-stages">9.1</a>).</li>
+<li><strong>BUFFER:</strong> Freeze (repeated from MAIN), Save Buffer and Load Buffer (<a href="#9-2-buffer-sample-manager">9.2</a>).</li>
+<li><strong>MIDI Mode</strong> (<a href="#10-1-midi-mode">10.1</a>).</li>
+<li><strong>MIDI Legato and MIDI Velocity</strong> (<a href="#10-1-midi-mode">10.1</a>). Legato is dimmed here because it has no effect in the Poly modes.</li>
+<li><strong>MIDI Reset</strong> (<a href="#10-4-midi-reset-panic">10.4</a>).</li>
+<li><strong>Amp Envelope:</strong> the drawn shape and its Attack, Decay, Sustain and Release (<a href="#10-2-amp-envelope">10.2</a>).</li>
+</ol>
+<h3 id="9-1-character-stages">9.1 Character stages<a class="headerlink" href="#9-1-character-stages" title="Link to this section">#</a></h3>
+<p>The <strong>Character</strong> macro is repeated here, followed by five stage controls, each from 0% to 100%:</p>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Effect at full</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Saturation</strong></td>
+<td>Soft drive.</td>
+</tr>
+<tr>
+<td><strong>Band Limit</strong></td>
+<td>A narrowing band, about 300 Hz to 2 kHz at full: a cheap converter's input, close to a telephone.</td>
+</tr>
+<tr>
+<td><strong>Decimate</strong></td>
+<td>Lowers the sample rate, adding aliasing grit.</td>
+</tr>
+<tr>
+<td><strong>Bit Crush</strong></td>
+<td>Reduces bit depth, adding quantisation crunch.</td>
+</tr>
+<tr>
+<td><strong>Reverb Tone</strong></td>
+<td>How much Character darkens the reverb.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>How it works:</strong> each stage's effect = <strong>Character × its stage control</strong>. The stage controls set the ceiling for each effect, and the macro sweeps all five from zero up to their ceilings together. All five default to 100%, so Character alone uses everything. Set a stage to 0% to leave it out of the macro. Each stage's range is tapered to where that effect is actually audible.</p>
+<p><strong>Interactions worth knowing:</strong>
+- <strong>More Saturation makes Bit Crush sound <em>cleaner</em>.</strong> Driving the signal harder uses more of the available bit levels. For maximum crunch, use low Saturation with high Bit Crush. For driven but clearer, raise both.
+- <strong>Band Limit changes how gritty Decimate sounds,</strong> because filtering before sample-rate reduction limits aliasing, as in a real converter.
+- <strong>With Character at 0%, the stage controls do nothing.</strong> They dim to show this.</p>
+<h3 id="9-2-buffer-sample-manager">9.2 BUFFER (sample manager)<a class="headerlink" href="#9-2-buffer-sample-manager" title="Link to this section">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Freeze</strong></td>
+<td>The same Freeze as on MAIN, repeated here.</td>
+</tr>
+<tr>
+<td><strong>Save Buffer</strong></td>
+<td>Writes the frozen buffer to a 32-bit float WAV file. Available only while frozen.</td>
+</tr>
+<tr>
+<td><strong>Load Buffer</strong></td>
+<td>Loads an audio file into the buffer and turns Freeze on.</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Save needs Freeze</strong>, so that what you save is exactly what you are hearing.</li>
+<li><strong>Load turns Freeze on for you.</strong> It accepts WAV, AIFF, FLAC and MP3 at any bit depth and sample rate, converting as needed.</li>
+<li><strong>A file longer than the buffer:</strong> if Buffer Length Sync is off, Length moves to fit the file. If Sync is on, the length stays tempo-derived and only the newest part of the file is kept.</li>
+<li><strong>Unfreezing after a load replaces the loaded sample</strong> with live input within one buffer length. Save anything you want to keep.</li>
+<li>A loaded sample is saved with your session automatically. Fractus stores the audio itself, not a link to the file, so moving or deleting the original file doesn't matter.</li>
+</ul>
+<h3 id="9-3-presets">9.3 Presets<a class="headerlink" href="#9-3-presets" title="Link to this section">#</a></h3>
+<p>The preset controls are in the top bar, beside the page tabs. See <a href="#11-presets-sessions-and-the-frozen-buffer">Chapter 11</a>.</p>
+<h3 id="9-4-midi">9.4 MIDI<a class="headerlink" href="#9-4-midi" title="Link to this section">#</a></h3>
+<p>MIDI Mode, the Amp Envelope (Attack, Decay, Sustain, Release), MIDI Legato, MIDI Velocity and <strong>MIDI Reset</strong>. See <a href="#10-midi">Chapter 10</a>.</p>
+</section>
+<section data-chapter="10-midi"><h2 id="10-midi">10. MIDI<a class="headerlink" href="#10-midi" title="Link to this section">#</a></h2>
+<p>Fractus works fully with no MIDI connected. To use MIDI, route a MIDI track to Fractus. In most DAWs you do this by choosing Fractus as the MIDI track's output or destination.</p>
+<ul>
+<li><strong>Nuendo / Cubase:</strong> insert Fractus on the audio track, create a MIDI track, and set the MIDI track's <strong>output routing</strong> to Fractus.</li>
+<li><strong>Pro Tools:</strong> insert Fractus on the audio track, create a MIDI (or Instrument) track, and set its <strong>output</strong> to the Fractus insert, listed by track name and insert.</li>
+<li><strong>Logic Pro:</strong> Fractus is a <strong>MIDI-controlled effect</strong>. Insert it in an audio track's Audio FX slot, then in the Fractus window's header choose the software instrument track to take MIDI from, using the <strong>Side Chain</strong> menu. Play or record notes on that instrument track.</li>
+<li><strong>Ableton Live:</strong> create a MIDI track, set <strong>MIDI To</strong> to the audio track that holds Fractus, then choose Fractus in the second menu below it.</li>
+</ul>
+<p><strong>Not yet confirmed by The WAV Lab.</strong> The steps below follow each DAW's own documentation and have not been tested with Fractus yet. If you use one of these DAWs, please tell us at <strong>info@thewavlab.com</strong> whether they work, or what you did instead.</p>
+<ul>
+<li><strong>REAPER:</strong> insert Fractus on the audio track. On a MIDI track, open <strong>Routing</strong> (the I/O button) and add a <strong>send</strong> to the Fractus track with <strong>Audio</strong> set to None and <strong>MIDI</strong> set to All.</li>
+<li><strong>FL Studio:</strong> Fractus sits on a <strong>Mixer</strong> insert. Add a <strong>MIDI Out</strong> channel and set its <strong>Port</strong>. In Fractus's plugin wrapper, open <strong>Settings</strong> (the cog) and set <strong>MIDI input port</strong> to the same number. Notes played on the MIDI Out channel now reach Fractus.</li>
+<li><strong>Reason:</strong> in the rack, right-click Fractus and choose <strong>Create Track for Fractus</strong>. Notes recorded or played on that track reach Fractus.</li>
+</ul>
+<p>The MIDI Learn menu (right-click any control) works as soon as MIDI reaches Fractus, in every MIDI Mode, including Off.</p>
+<h3 id="10-1-midi-mode">10.1 MIDI Mode<a class="headerlink" href="#10-1-midi-mode" title="Link to this section">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Off</strong> (default)</td>
+<td>Notes are ignored. Fractus is an always-on effect. MIDI Learn still works.</td>
+</tr>
+<tr>
+<td><strong>Pitch</strong></td>
+<td>Notes retune the grain cloud. Nothing is gated, so the cloud drones on and keeps the pitch of the last note played.</td>
+</tr>
+<tr>
+<td><strong>Pitch + Gate</strong></td>
+<td>A monophonic, pitch- and velocity-tracking synth. The cloud sounds only while a note is held, shaped by the Amp Envelope.</td>
+</tr>
+<tr>
+<td><strong>Poly</strong></td>
+<td>Up to 16 notes at once, each retuning its own share of the grains. Not gated, so chords drone and hold their pitches.</td>
+</tr>
+<tr>
+<td><strong>Poly + Gate</strong></td>
+<td>A 16-voice polyphonic instrument. Each note has its own envelope.</td>
+</tr>
+<tr>
+<td><strong>Keyswitch</strong></td>
+<td>Notes select the sync divisions instead of playing (<a href="#10-5-keyswitch-mode">section 10.5</a>).</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Notes <strong>add to</strong> the Pitch control, with middle C (MIDI note 60) as no transposition. Pitch then works as a fine-tune or offset.</li>
+<li>In the <strong>Poly</strong> modes, grain density rises with the number of held notes, so <strong>a chord gets denser and richer, not louder.</strong></li>
+<li><strong>Gating comes before the diffuser and reverb,</strong> so releasing a note silences the grains while the reverb tail rings on naturally.</li>
+</ul>
+<h3 id="10-2-amp-envelope">10.2 Amp Envelope<a class="headerlink" href="#10-2-amp-envelope" title="Link to this section">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Range</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Attack</strong></td>
+<td>0.1 ms to 5 s</td>
+</tr>
+<tr>
+<td><strong>Decay</strong></td>
+<td>0.1 ms to 5 s</td>
+</tr>
+<tr>
+<td><strong>Sustain</strong></td>
+<td>0 to 100%</td>
+</tr>
+<tr>
+<td><strong>Release</strong></td>
+<td>0.1 ms to 5 s</td>
+</tr>
+<tr>
+<td><strong>MIDI Velocity</strong></td>
+<td>How much note velocity affects level, from 0 to 100%.</td>
+</tr>
+<tr>
+<td><strong>MIDI Legato</strong></td>
+<td>In the mono modes, overlapping notes glide without restarting the envelope. Legato has no effect in the Poly modes and dims there.</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>In the mono modes, releasing the newest note falls back to any note still held (last-note priority).</li>
+<li>Retriggering restarts the attack from the envelope's current level, so there is no click. At Sustain 100% a retrigger is inaudible.</li>
+</ul>
+<h3 id="10-3-sustain-pedal">10.3 Sustain pedal<a class="headerlink" href="#10-3-sustain-pedal" title="Link to this section">#</a></h3>
+<p>CC64 holds notes in the gated modes, as on a piano. Releases played while the pedal is down wait until you lift it.</p>
+<h3 id="10-4-midi-reset-panic">10.4 MIDI Reset (panic)<a class="headerlink" href="#10-4-midi-reset-panic" title="Link to this section">#</a></h3>
+<p><strong>MIDI Reset</strong> on the ADVANCED page releases every note and the pedal immediately. Your host's own panic button (which sends All Notes Off) does the same.</p>
+<h3 id="10-5-keyswitch-mode">10.5 Keyswitch mode<a class="headerlink" href="#10-5-keyswitch-mode" title="Link to this section">#</a></h3>
+<p>In Keyswitch mode, notes select divisions instead of playing. Note names use the <strong>C3 = middle C (60)</strong> convention:</p>
+<table>
+<thead>
+<tr>
+<th>Notes</th>
+<th>Selects</th>
+<th>Mapping</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>C1 to C#2</strong> (MIDI 36–49)</td>
+<td>Trigger Division</td>
+<td>C1 = 1/1, C#1 = 1/2, … in list order, getting shorter as notes rise</td>
+</tr>
+<tr>
+<td><strong>C3 to C#4</strong> (MIDI 60–73)</td>
+<td>Grain Size Division</td>
+<td>C3 = 1/1, C#3 = 1/2, …</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>A division can only be keyswitched <strong>while its sync is on</strong>: Trigger Mode set to Sync for the Trigger range, Grain Size Sync on for the Grain range. The Keyswitch entry in the MIDI Mode list is greyed out until at least one of these is on.</li>
+<li>Changes land <strong>exactly on the note</strong>, to the sample.</li>
+<li>The selection <strong>moves the on-screen control and records as automation</strong> in your DAW's write modes. In Read mode, an automation lane on the same Division will fight the keyswitch.</li>
+<li>The switch latches: note-offs and velocity are ignored.</li>
+<li>The Amp Envelope, Velocity, Legato and MIDI Reset dim in Keyswitch mode.</li>
+</ul>
+<h3 id="10-6-midi-learn">10.6 MIDI Learn<a class="headerlink" href="#10-6-midi-learn" title="Link to this section">#</a></h3>
+<p>Any MIDI controller knob, fader or pedal can take over any Fractus control.</p>
+<figure><a class="zoom" href="images/midi-learn.png" aria-label="Open full size: MIDI Learn listening for a controller to take over Density"><img alt="MIDI Learn listening for a controller to take over Density" src="images/midi-learn.png" width="1156" height="560" loading="lazy"></a><figcaption>1: the banner names the control and how to cancel. 2: the control that is listening, with its violet ring.</figcaption></figure>
+<ol class="key">
+<li><strong>Right-click</strong> the control and choose <strong>MIDI Learn</strong>. The control shows a violet <em>listening</em> ring and a banner at the top names it.</li>
+<li><strong>Move a knob</strong> on your controller. It is now mapped.</li>
+<li>To cancel while listening, click the banner or right-click and choose <strong>Stop Listening</strong>.</li>
+<li>To remove a mapping, right-click and choose <strong>Clear MIDI Learn (CC n)</strong>.</li>
+</ol>
+<ul>
+<li>Your controller covers the <strong>control's full range</strong>, from minimum to maximum.</li>
+<li>Moving it <strong>moves the on-screen control and records automation</strong> like a mouse move.</li>
+<li><strong>A learned control and an automation lane in Read mode will fight,</strong> just as grabbing the knob with the mouse during playback does.</li>
+<li>One CC can drive several controls. Learning a new CC for a control replaces the old one.</li>
+<li>CC64 (sustain) and CC120–127 (channel mode messages) cannot be learned.</li>
+<li>MIDI Learn works in every MIDI Mode, including Off, and listens on all channels.</li>
+<li>Mappings are saved with your <strong>session</strong>, not with presets.</li>
+</ul>
+</section>
+<section data-chapter="11-presets-sessions-and-the-frozen-buffer"><h2 id="11-presets-sessions-and-the-frozen-buffer">11. Presets, sessions and the frozen buffer<a class="headerlink" href="#11-presets-sessions-and-the-frozen-buffer" title="Link to this section">#</a></h2>
+<h3 id="saving-with-your-session">Saving with your session<a class="headerlink" href="#saving-with-your-session" title="Link to this section">#</a></h3>
+<p>Fractus saves everything with your DAW project. <strong>If the buffer is frozen, its audio is saved too</strong>, so reopening the project brings back the frozen material and its waveform. An unfrozen buffer is not saved: it is only a rolling window of whatever was playing.</p>
+<p>A frozen buffer adds some size to your project: about 1.5 MB for 4 seconds at 48 kHz, up to about 44 MB for 30 seconds at 192 kHz.</p>
+<h3 id="presets">Presets<a class="headerlink" href="#presets" title="Link to this section">#</a></h3>
+<p>Fractus has two kinds of preset, named for where the grains read from:</p>
+<ul>
+<li><strong>Input Presets</strong> store settings only. They process the audio on your track.</li>
+<li><strong>Frozen Presets</strong> also store a frozen sample, so they make sound on an empty track.</li>
+</ul>
+<p>A preset <strong>never changes your setup</strong>: loading one leaves your MIDI Learn mappings, theme and loaded packs as they are.</p>
+<h4 id="the-preset-browser">The preset browser<a class="headerlink" href="#the-preset-browser" title="Link to this section">#</a></h4>
+<figure><a class="zoom" href="images/presets.png" aria-label="Open full size: The preset browser open on Factory Presets, Textures"><img alt="The preset browser open on Factory Presets, Textures" src="images/presets.png" width="1156" height="720" loading="lazy"></a></figure>
+<ol class="key">
+<li><strong>The preset name.</strong> Click it to open the browser.</li>
+<li><strong>Previous and next</strong> preset in the folder.</li>
+<li><strong>Folders:</strong> Factory Presets, User Presets and Frozen Pack Presets. Create Frozen Pack… is at the bottom.</li>
+<li><strong>Presets</strong> in the selected folder, each with a short description. Click one to load it.</li>
+</ol>
+<p>Click the preset name in the top bar to open the browser; it drops down over the page. The arrows either side of the name load the previous or next preset in the folder you last loaded from, and the name gains <strong>*</strong> once you change anything. The <strong>left</strong> side lists folders; the <strong>right</strong> side lists the presets in the selected folder, each with a short description. <strong>Click a preset to load it</strong>; the browser closes. Click a section name to fold or unfold it; Fractus remembers your choice.</p>
+<ul>
+<li><strong>Factory Presets</strong> (read-only, installed with Fractus): <strong>Input Presets</strong> in seven categories (Basics, Textures, Rhythmic, Pitch &amp; Reverse, Lo-Fi &amp; Color, Space, and Playable (MIDI)) and <strong>Frozen Presets</strong>.</li>
+<li><strong>User Presets</strong>: your own <strong>Input Presets</strong> and <strong>Frozen Presets</strong>. You can make subfolders inside either; the browser shows them.</li>
+<li><strong>Frozen Pack Presets</strong>: one folder for each Frozen Pack loaded in this project (see below).</li>
+</ul>
+<p>Presets in <strong>Playable (MIDI)</strong> need MIDI notes. With no MIDI, a gated one is silent.</p>
+<h4 id="saving">Saving<a class="headerlink" href="#saving" title="Link to this section">#</a></h4>
+<figure><a class="zoom" href="images/presets-save.png" aria-label="Open full size: The save dialog"><img alt="The save dialog" src="images/presets-save.png" width="1156" height="720" loading="lazy"></a></figure>
+<p><strong>SAVE</strong> in the top bar asks for a name. With <strong>Save as frozen preset</strong> off it saves an Input Preset into User Presets &gt; Input Presets; on (possible only while the buffer is frozen), it saves the frozen audio too, into User Presets &gt; Frozen Presets. Saving over an existing name asks first.</p>
+<p><strong>Mind the size of Frozen Presets.</strong> A 30-second buffer at 96 kHz is about 22 MB per preset.</p>
+<p>Loading an Input Preset while the buffer is frozen switches Freeze off, so live input replaces the frozen sample. Reload the Frozen Preset to get the sample back.</p>
+<h4 id="frozen-packs">Frozen Packs<a class="headerlink" href="#frozen-packs" title="Link to this section">#</a></h4>
+<p>A <strong>Frozen Pack</strong> is a folder or <code>.zip</code> of Frozen Presets that share their samples. Packs are how extra sounds are distributed.</p>
+<ul>
+<li><strong>Load Frozen Pack…</strong> (first item under Frozen Pack Presets) opens a pack. It appears as a folder under Frozen Pack Presets <strong>in this project only</strong>, and is remembered with the project.</li>
+<li>A project keeps its own copy of any frozen audio you use, so <strong>moving or deleting a pack never changes how a project sounds</strong>. A pack that has moved shows as greyed, <strong>not found</strong>; click it to locate it again.</li>
+<li><strong>Create Frozen Pack…</strong> (bottom of the browser) packs any of your User Frozen Presets into one <code>.zip</code> to share. Identical audio is stored once. Presets that share a name, or that use Buffer Length Sync, cannot be packed; Fractus tells you which.</li>
+<li>A pack made for a newer Fractus is refused, naming the version it needs.</li>
+<li><strong>GarageBand:</strong> a pack stored outside the Frozen Packs folder may need locating again after GarageBand restarts.</li>
+</ul>
+<h4 id="where-presets-are-stored">Where presets are stored<a class="headerlink" href="#where-presets-are-stored" title="Link to this section">#</a></h4>
+<ul>
+<li><strong>Your presets:</strong> <code>~/Library/Application Support/The WAV Lab/Fractus/Presets/User Presets</code> on macOS (your own Library folder, which Finder hides: see <a href="#14-troubleshooting">Chapter 14</a>); <code>%APPDATA%\The WAV Lab\Fractus\Presets\User Presets</code> on Windows.</li>
+<li><strong>Factory presets:</strong> <code>/Library/Application Support/The WAV Lab/Fractus/Factory Presets</code> on macOS; <code>C:\ProgramData\The WAV Lab\Fractus\Factory Presets</code> on Windows.</li>
+<li><strong>Frozen Packs</strong> open from <code>.../The WAV Lab/Fractus/Frozen Packs</code> by default, but can live anywhere.</li>
+<li>Presets saved by earlier betas move into User Presets the first time you open the browser.</li>
+<li>Preset files use the <code>.fractus</code> extension and can be copied between computers and platforms.</li>
+</ul>
+</section>
+<section data-chapter="12-tips-and-techniques"><h2 id="12-tips-and-techniques">12. Tips and techniques<a class="headerlink" href="#12-tips-and-techniques" title="Link to this section">#</a></h2>
+<ul>
+<li><strong>Frozen pad:</strong> play a chord, press Freeze, then set Jitter to 60–100%, Grain Size to 150–400 ms, Scatter to 70%, Grain Shape to 100% (Hann), and use the Plate reverb with a long Decay.</li>
+<li><strong>Rhythmic stutter:</strong> set Trigger Mode to Sync, Division to 1/16, Grain Size shorter than a 1/16 (for example 40 ms) and Grain Shape at 0%. Shorter grains make the chop more obvious.</li>
+<li><strong>Reverse swell:</strong> put Position on a transient, set Reverse to 100% and Grain Size to 300–600 ms.</li>
+<li><strong>Octave shimmer:</strong> set Pitch to +12, Jitter to 20%, Grain Mix to 60% and raise Reverb Mix.</li>
+<li><strong>Moving texture:</strong> route a slow LFO to Position and Random 1 (with some Slew) to Pitch at low depth.</li>
+<li><strong>Tape memory:</strong> set Character to 40% with Bit Crush at 0%, so you hear only saturation and band-limit.</li>
+<li><strong>Play the buffer:</strong> use Poly + Gate, freeze a sustained sound and play chords on it.</li>
+<li><strong>Tempo-locked granular delay:</strong> set Grain Size Sync to 1/8 and Trigger Sync to 1/8 at Position 0, then add Jitter slowly.</li>
+<li><strong>Keep it tidy on mono sources:</strong> Scatter and Pan build the stereo image from a mono track.</li>
+</ul>
+</section>
+<section data-chapter="13-things-that-may-surprise-you"><h2 id="13-things-that-may-surprise-you">13. Things that may surprise you<a class="headerlink" href="#13-things-that-may-surprise-you" title="Link to this section">#</a></h2>
+<p>These are all by design.</p>
+<ol>
+<li><strong>"Density doesn't do anything above a certain point."</strong> Max Grains is limiting the rate (<a href="#7-5-grain">section 7.5</a>). Density dims and shows the rate actually delivered. Raise Max Grains.</li>
+<li><strong>"My Sync division sounds slower than it should."</strong> The same limit, in Sync mode: the grid is thinned to every 2nd or 3rd point and the Division dims. Raise Max Grains or shorten Grain Size.</li>
+<li><strong>"I can't hear the rhythm in Sync mode."</strong> Your grains are longer than the Division, so they overlap into a continuous sound. Shorten Grain Size below the Division to hear the grid.</li>
+<li><strong>"Fractus doesn't sound granular at all."</strong> With Position 0, Jitter 0 and no pitch shift, every grain reads the same live audio and the result is close to the dry signal. Move Position, raise Jitter or shift Pitch.</li>
+<li><strong>"Grains end early in the display."</strong> Grains have to fit inside the recorded audio. At high pitch, when reversed, or while frozen, long grains need more room, so they are shortened with a fade. Raise Buffer Length for long, pitched or reversed grains. Reverse grains need about twice the room of forward grains.</li>
+<li><strong>"Position won't reach the ends when pitched or frozen."</strong> Same reason: the extremes need room for the grain to play. For example, the reach shrinks by about 2% of a default buffer at +1 semitone, and 15% at +12 semitones with 500 ms grains.</li>
+<li><strong>"Very low Density is quieter."</strong> Once grains are sparse enough not to overlap (below about 12 Hz with 80 ms grains), each plays at full level with silence between. Nothing is boosted above that, to avoid clipping.</li>
+<li><strong>"Fractus went quiet after I changed my audio interface's sample rate."</strong> Changing sample rate empties the buffer. If Freeze was on, nothing can refill it. Turn Freeze off, then refreeze. Changing the <strong>buffer size</strong> is safe.</li>
+<li><strong>"The Character stage controls don't do anything."</strong> Character (the macro) is at 0%.</li>
+<li><strong>"The loaded sample disappeared."</strong> Freeze was turned off, and live input replaced it within one buffer length.</li>
+<li><strong>"My session reopened with Freeze off."</strong> If a saved session carried no buffer audio, for example because the audio couldn't be read, Freeze is turned off automatically so the plugin isn't stuck silent.</li>
+<li><strong>"Freezing clicked once."</strong> Long grains already playing at the moment you freeze can click once each, for up to one grain length.</li>
+<li><strong>"A mono source sounds a little hotter in the reverb."</strong> The Plate and Early Reflections algorithms take a mono sum of their input, as classic plate hardware does. Mono or dual-mono material lands up to about 3 dB hotter in their tail at full Reverb Mix (about 0.6 dB at the defaults). The FDN is unaffected.</li>
+<li><strong>"A lowered Max Grains still shows extra grains."</strong> Grains already playing are allowed to finish and fade out rather than being cut off.</li>
+<li><strong>"The clip light came on with the Limiter switched on."</strong> The Limiter sits before the diffuser, the reverb and Output Trim, and all three can add level after it. The light reads the final output. Lower Output Trim or press SET.</li>
+<li><strong>"Warm/Drive doesn't seem to do anything."</strong> Check that the Limiter is switched on: Warm/Drive is part of it and dims while it is off. On very quiet material (below about −36 dBFS) the warmth tapers off rather than amplifying the noise floor.</li>
+</ol>
+</section>
+<section data-chapter="14-troubleshooting"><h2 id="14-troubleshooting">14. Troubleshooting<a class="headerlink" href="#14-troubleshooting" title="Link to this section">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Try</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fractus doesn't appear in my DAW</td>
+<td>Restart the DAW after installing. Rescan plug-ins. Check that the format your DAW needs is installed. On a Mac, Fractus requires Apple Silicon and macOS 12 or later.</td>
+</tr>
+<tr>
+<td>An update didn't take effect</td>
+<td>Fully quit and restart the DAW.</td>
+</tr>
+<tr>
+<td>Silent after inserting</td>
+<td>Is Freeze on with an empty buffer? Turn Freeze off. Is MIDI Mode set to a Gate mode with no notes playing? Set it to Off.</td>
+</tr>
+<tr>
+<td>Regular short dropouts</td>
+<td>Demo mode: no trial has been started, or the trial has ended. Start the trial or unlock with your licence key (<a href="#3-free-trial-activation-and-demo-mode">Chapter 3</a>).</td>
+</tr>
+<tr>
+<td>The unlock page says my key is on two computers already</td>
+<td>Use Reset my computers on the unlock page (once a month), then unlock this computer.</td>
+</tr>
+<tr>
+<td>My response code stopped working after an OS reinstall</td>
+<td>Reinstalling can change the machine code. Reset your computers on the unlock page and unlock again.</td>
+</tr>
+<tr>
+<td>Silent after a sample-rate change</td>
+<td>Toggle Freeze off (see <a href="#13-things-that-may-surprise-you">Chapter 13</a>, item 8).</td>
+</tr>
+<tr>
+<td>The clip light is red</td>
+<td>Something reached the output above 0 dBFS. Lower Output Trim, or play the loudest part and press SET. Click the light to clear it.</td>
+</tr>
+<tr>
+<td>Stuck notes</td>
+<td>Press MIDI Reset on the ADVANCED page, or use your host's panic button.</td>
+</tr>
+<tr>
+<td>High CPU</td>
+<td>Lower Max Grains. Run at 44.1 or 48 kHz rather than 96 or 192 kHz. Keep Density × Grain Size moderate.</td>
+</tr>
+<tr>
+<td>A MIDI controller knob doesn't respond</td>
+<td>Is it CC64 or 120–127? Those can't be learned. Is MIDI routed to Fractus?</td>
+</tr>
+<tr>
+<td>Automation and a MIDI-learned knob fight</td>
+<td>Set the automation lane to Touch, Latch or Off while performing.</td>
+</tr>
+<tr>
+<td>I can't find the preset or licence folder on a Mac</td>
+<td>It is in <strong>your own</strong> Library folder, which Finder hides, not the Library folder at the top of the disk. In Finder choose <strong>Go → Go to Folder…</strong> (Shift-Command-G), paste <code>~/Library/Application Support/The WAV Lab/Fractus</code> and press Return. The licence is the file <code>license.lic</code>; your presets are in <code>Presets/User Presets</code>. Factory presets are in the Library folder at the top of the disk: <code>/Library/Application Support/The WAV Lab/Fractus/Factory Presets</code>.</td>
+</tr>
+<tr>
+<td>Pro Tools: Fractus is missing from a track</td>
+<td>Check that the track is mono or stereo, and that the AAX version is installed.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Support:</strong> email <strong>info@thewavlab.com</strong>. Please include your operating system, DAW and version, the Fractus version (shown in the About box), and what you were doing when the problem happened.</p>
+</section>
+<section data-chapter="15-credits-and-acknowledgements"><h2 id="15-credits-and-acknowledgements">15. Credits and acknowledgements<a class="headerlink" href="#15-credits-and-acknowledgements" title="Link to this section">#</a></h2>
+<p>Fractus is designed and built by <strong>The WAV Lab</strong> (Sounds Like Joe LLC).</p>
+<p>Fractus is an independent, original design. It is <strong>inspired by Mutable Instruments and Émilie Gillet</strong>, whose Clouds module showed how musical a granular processor can be, and by the pioneers of granular synthesis: <strong>Dennis Gabor, Iannis Xenakis, Curtis Roads and Barry Truax</strong>. No Mutable Instruments code is used. All of Fractus's signal processing, including its reverbs, was written from scratch.</p>
+<p>The interface uses <strong>IBM Plex Sans and IBM Plex Mono</strong>, licensed under the SIL Open Font License 1.1. Licence signatures are checked with <strong>Monocypher</strong> (BSD 2-clause).</p>
+<p>Built with JUCE. VST is a registered trademark of Steinberg Media Technologies GmbH. AAX and Pro Tools are trademarks of Avid Technology, Inc. Audio Units, Logic Pro and GarageBand are trademarks of Apple Inc.</p>
+<p>© 2026 Sounds Like Joe LLC. All rights reserved.</p></section>
+  <footer class="pagefoot">The WAV Lab · © 2026 Sounds Like Joe LLC. All rights reserved.</footer>
+</main>
+
+<div class="lightbox" id="lightbox" hidden><img alt=""><button type="button" aria-label="Close">×</button></div>
+<script src="manual.js"></script>
+</body>
+</html>
