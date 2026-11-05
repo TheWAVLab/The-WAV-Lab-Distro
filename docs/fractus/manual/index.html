@@ -17,7 +17,7 @@
     <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
   </button>
   <a class="brand" href="#top"><span class="wordmark">FRACTUS</span><span class="sub">User Manual</span></a>
-  <span class="version">Version 0.9 public beta — manual revision 1.9, 4 November 2026</span>
+  <span class="version">Version 0.9 public beta — manual revision 1.10, 5 November 2026</span>
   <div class="search">
     <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4 4"/></svg>
     <input type="search" id="search" placeholder="Search the manual" autocomplete="off" aria-label="Search the manual">
@@ -37,7 +37,7 @@
 <main id="top">
   <div class="titleblock">
     <h1>Fractus — User Manual</h1>
-    <p><strong>Granular Processor by The WAV Lab</strong></p><p>Version 0.9 public beta — manual revision 1.9, 4 November 2026</p><p>Questions, bug reports and beta feedback: <strong>info@thewavlab.com</strong></p>
+    <p><strong>Granular Processor by The WAV Lab</strong></p><p>Version 0.9 public beta — manual revision 1.10, 5 November 2026</p><p>Questions, bug reports and beta feedback: <strong>info@thewavlab.com</strong></p>
   </div>
   
 <section data-chapter="contents" class="print-only"><h2 id="contents">Contents<a class="headerlink" href="#contents" title="Link to this section">#</a></h2>
@@ -60,17 +60,17 @@
 </ol>
 </section>
 <section data-chapter="1-welcome"><h2 id="1-welcome">1. Welcome<a class="headerlink" href="#1-welcome" title="Link to this section">#</a></h2>
-<p>Fractus is a granular processor. It continuously records the audio passing through it into a buffer. It then plays that recording back as a cloud of short overlapping fragments called <strong>grains</strong>. Each grain has its own position in the recording, pitch, direction, stereo placement and envelope. Change how grains are made and the result can be a subtle shimmer, a frozen pad, a stuttering rhythm or a dense wash of texture.</p>
-<p>After the grains, the signal passes through a <strong>Character</strong> stage (tape and converter-style colour), a <strong>diffuser</strong> that smooths grain edges, and a <strong>reverb</strong>. An 8-slot <strong>modulation matrix</strong> can move almost any control. Optional <strong>MIDI modes</strong> turn Fractus into a playable, pitch-tracking instrument without it ceasing to be an effect.</p>
+<p>Fractus is a granular engine and multi-effect processor. The grain engine continuously records the audio passing through it into a buffer. It then plays that recording back as a cloud of short overlapping fragments called <strong>grains</strong>. Each grain has its own position in the recording, pitch, direction, stereo placement and envelope. Change how grains are made and the result can be a subtle shimmer, a frozen pad, a stuttering rhythm or a dense wash of texture.</p>
+<p>After the grains, the signal passes through a <strong>Character</strong> stage (tape and converter-style colour) with a warm soft-clipping limiter, a <strong>diffuser</strong> that smooths grain edges, and a <strong>reverb</strong>. An 8-slot <strong>modulation matrix</strong> can move almost any control. Optional <strong>MIDI modes</strong> turn Fractus into a playable, pitch-tracking instrument without it ceasing to be an effect.</p>
 <p>The name comes from <em>fractus</em>, a species of ragged, broken cloud, from the Latin for "broken". Breaking sound apart is what Fractus does.</p>
 <p><strong>What sets Fractus apart</strong></p>
 <ul>
-<li><strong>Up to 256 grains at once.</strong> The hardware granular modules that inspired it were limited by small processors; Fractus is not.</li>
+<li><strong>Up to 256 grains at once.</strong> The hardware granular modules that inspired it were limited by small processors; Fractus is not, and it supports sample rates up to 192 kHz.</li>
 <li><strong>A 30-second buffer</strong> you can freeze, save to a file, or load from one.</li>
 <li><strong>Per-grain stereo placement, reverse playback and pitch.</strong></li>
 <li><strong>Tempo sync</strong> of grain triggers, grain length, buffer length and modulation, phase-locked to your host's timeline.</li>
 <li><strong>Three clean-room reverbs</strong>, every parameter of which can be modulated.</li>
-<li><strong>Level-honest design.</strong> Density, grain size, the Character macro and reverb decay do not double as volume controls. The default patch sits within 1 dB of its own input, so bypassing it is not a level jump.</li>
+<li><strong>The frozen buffer saves with your project.</strong> Any frozen buffer in Fractus is saved automatically when you save your DAW project. Frozen buffers can also be saved and reused as presets, and collections of frozen presets can be shared as Frozen Packs.</li>
 </ul>
 </section>
 <section data-chapter="2-installation-and-system-requirements"><h2 id="2-installation-and-system-requirements">2. Installation and system requirements<a class="headerlink" href="#2-installation-and-system-requirements" title="Link to this section">#</a></h2>
