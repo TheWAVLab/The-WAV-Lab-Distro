@@ -40,6 +40,17 @@ in the Mid/Side domain, or decode a raw M/S microphone pair to stereo.
 - Installers are signed (Apple Developer ID and notarized on macOS; Sounds Like Joe LLC on Windows)
 - Downloads: releases tagged `midside-v<version>`
 
+## WAV Lab Cue
+
+A GO-button sound cue player for theatre and live events, for Windows and macOS: a cue
+list, a big GO button, fades, ducking, and multichannel output to USB audio interfaces.
+
+- Free · public beta. Feedback: info@thewavlab.com
+- macOS 12 or later, Apple Silicon only. The Windows installer (Windows 10 or later, 64-bit) is coming soon
+- Installer is signed and notarized (Apple Developer ID)
+- macOS needs no audio driver
+- Downloads: releases tagged `wavlabcue-v<version>`
+
 ## Support
 
 info@thewavlab.com
