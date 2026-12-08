@@ -43,12 +43,13 @@ in the Mid/Side domain, or decode a raw M/S microphone pair to stereo.
 ## WAV Lab Cue
 
 A GO-button sound cue player for theatre and live events, for Windows and macOS: a cue
-list, a big GO button, fades, ducking, and multichannel output to USB audio interfaces.
+list, a big GO button, fades, loops, ducking, and up to 32 outputs on any ASIO or Core Audio
+device, or the computer's own output.
 
 - Free · public beta. Feedback: info@thewavlab.com
-- macOS 12 or later, Apple Silicon only. The Windows installer (Windows 10 or later, 64-bit) is coming soon
-- Installer is signed and notarized (Apple Developer ID)
-- macOS needs no audio driver
+- macOS 12 or later, Apple Silicon only · Windows 10 or later, 64-bit
+- Installers are signed (Apple Developer ID and notarized on macOS; Sounds Like Joe LLC on Windows)
+- Never connects to the internet
 - Downloads: releases tagged `wavlabcue-v<version>`
 
 ## Support
