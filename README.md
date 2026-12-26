@@ -52,6 +52,18 @@ device, or the computer's own output.
 - Never connects to the internet
 - Downloads: releases tagged `wavcue-v<version>` (0.8.1 and 0.8.2 were released as WAV Lab Cue, tagged `wavlabcue-v<version>`)
 
+## WAV PLAYER
+
+A small, fast Mac audio player for sound designers, editors and engineers: point it at a
+folder, listen, select the piece you need, and drag it into your DAW. No import and no library.
+
+- Free · public beta. Feedback: info@thewavlab.com
+- macOS 14 or later, Apple Silicon and Intel (Intel support is in beta)
+- Installer is signed and notarized (Apple Developer ID)
+- Never connects to the internet
+- Downloads: releases tagged `wavplayer-v<version>`
+- **[User manual](https://thewavlab.github.io/The-WAV-Lab-Distro/wavplayer/manual/)**: read it online, with a guide for beta testers
+
 ## Support
 
 info@thewavlab.com

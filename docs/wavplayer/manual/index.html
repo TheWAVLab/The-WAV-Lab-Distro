@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WAV PLAYER User Manual</title>
+<meta name="description" content="The user manual for WAV PLAYER, the free Mac audio player by The WAV Lab.">
+<style>
+:root{--bg:#fbfaf8;--panel:#f1efeb;--ink:#23211e;--soft:#69645c;--line:#dcd8d0;--accent:#0b6b74;--note:#e6f0f0}
+@media (prefers-color-scheme:dark){:root{--bg:#191a1c;--panel:#222427;--ink:#e6e4df;--soft:#a19d95;--line:#383a3e;--accent:#6cc5cd;--note:#20302f}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:var(--accent)}
+.page{display:grid;grid-template-columns:230px minmax(0,1fr);max-width:1080px;margin:0 auto}
+nav{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;padding:36px 24px;font-size:14px}
+nav strong{display:block;margin-bottom:12px;font-size:15px}
+nav ol{list-style:none;margin:0;padding:0}
+nav a{display:block;padding:4px 0;color:var(--soft);text-decoration:none}
+nav a:hover,nav a:focus-visible{color:var(--accent)}
+main{padding:36px 32px 80px;max-width:760px}
+h1{font-size:32px;line-height:1.2;margin:0 0 6px}
+.version{color:var(--soft);margin:0 0 24px}
+h2{font-size:22px;margin:48px 0 10px}
+h3{font-size:16px;margin:26px 0 6px}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:8px 12px 8px 0;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--soft);font-size:13px}
+kbd{font:13px ui-monospace,Menlo,monospace;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:1px 6px;white-space:nowrap}
+.note{background:var(--note);border-radius:8px;padding:12px 16px;margin:18px 0}
+.scroll{overflow-x:auto}
+li{margin:4px 0}
+@media (max-width:760px){.page{display:block}nav{position:static;height:auto;padding:24px 20px 0}nav ol{columns:2}main{padding:24px 20px 60px}}
+@media print{nav{display:none}.page{display:block}}
+</style>
+</head>
+<body>
+<div class="page">
+<nav aria-label="Contents"><strong>WAV PLAYER</strong><ol>
+<li><a href="#install">Install</a></li><li><a href="#start">Quick start</a></li><li><a href="#browse">Browse</a></li><li><a href="#listen">Listen</a></li><li><a href="#quiet">See quiet detail</a></li><li><a href="#clips">Take a clip</a></li><li><a href="#edit">Edit</a></li><li><a href="#metadata">Metadata</a></li><li><a href="#search">Search and index</a></li><li><a href="#mini">Mini player</a></li><li><a href="#output">Output and surround</a></li><li><a href="#formats">Formats</a></li><li><a href="#shortcuts">Shortcuts</a></li><li><a href="#trouble">Troubleshooting</a></li><li><a href="#beta">Beta testing</a></li><li><a href="#privacy">Privacy and files</a></li><li><a href="#remove">Uninstall</a></li><li><a href="#credits">Credits</a></li>
+</ol></nav>
+<main>
+<h1>WAV PLAYER User Manual</h1>
+<p class="version">Version 0.1.0 public beta. 26 December 2026.</p>
+<p>WAV PLAYER is a small, fast, free Mac audio player for sound designers, post editors, composers, field recordists and engineers. Point it at a folder, listen, take the piece you need, and move on. There is no import step and no library to maintain.</p>
+
+<h2 id="install">Install</h2>
+<p>You need macOS 14 or later, on Apple silicon or Intel. Intel support is in beta.</p>
+<ol>
+<li>Download <code>WAV-PLAYER-0.1.0.dmg</code> from the <a href="https://github.com/TheWAVLab/The-WAV-Lab-Distro/releases/tag/wavplayer-v0.1.0">WAV PLAYER release page</a>.</li>
+<li>Open it, and drag <strong>WAV PLAYER</strong> to Applications.</li>
+<li>Open the app from Applications. macOS asks once whether to open an app from the internet. Click Open.</li>
+</ol>
+<p>To update, quit WAV PLAYER, install the new version the same way, and choose Replace. Your settings and clips are kept. The app doesn't check for updates, so look at the <a href="https://github.com/TheWAVLab/The-WAV-Lab-Distro/releases">releases page</a> for new versions.</p>
+
+<h2 id="start">Quick start</h2>
+<ol>
+<li>Choose a folder of sounds, or drop one on the window.</li>
+<li>Press <kbd>↓</kbd> to move through the files. Each one plays as soon as you select it.</li>
+<li>Drag across the waveform to select the part you want. Press <kbd>L</kbd> to loop it.</li>
+<li>Drag the colored tab above the selection into your DAW or Finder.</li>
+</ol>
+<div class="note"><strong>Your originals are safe.</strong> Every audio edit makes a new file, and no existing file is replaced. Only metadata edits write to an original, and you can undo them.</div>
+
+<h2 id="browse">Browse</h2>
+<ul>
+<li>Choose a folder in the sidebar, or drop a file or folder on the window. Right-click a folder to make it a favorite.</li>
+<li>To move up, click the up arrow beside the folder path, or press <kbd>⌘↑</kbd>. Click any name in the path to jump there. If the path is too long, the first folders are under "…".</li>
+<li>The sidebar follows the open folder. The folder you just left is bold.</li>
+<li>Turn on <strong>Include subfolders</strong> to list everything below the open folder. It turns itself off if you go up to your Home folder or above.</li>
+<li>Network folders don't report every change. Press <kbd>⌘R</kbd> to read them again.</li>
+<li>Files that are only in Dropbox or iCloud show "Online". They download when you play them.</li>
+</ul>
+
+<h2 id="listen">Listen</h2>
+<ul>
+<li>Click the waveform to move the playhead. Scroll up or down, or pinch, to zoom in time. Scroll sideways to move along.</li>
+<li>Auto-advance plays the next file when one ends, and skips files that can't be played. Shuffle, repeat one, repeat folder and a gap between files are also there.</li>
+<li><strong>M</strong> and <strong>S</strong> beside each waveform lane mute and solo that channel.</li>
+<li>The line at the bottom shows the file's real format. It says when playback is resampled or folded down.</li>
+<li><strong>Match loudness between files</strong>, in Settings, evens out levels while you listen. It never affects what you save.</li>
+</ul>
+
+<h2 id="quiet">See quiet detail</h2>
+<ul>
+<li>The slider beside the waveform makes it taller, up to 64 times. Option-scroll does the same. Double-click the slider for true size.</li>
+<li><strong>dB</strong> draws the waveform on a decibel scale, so quiet and loud parts show together, down to -60 dBFS.</li>
+</ul>
+<p>Both change only the picture, never the sound or your files. A label such as "View +18 dB" shows while either is on. Purple marks at the edge show peaks cut off by the zoom. They don't mean clipping.</p>
+
+<h2 id="clips">Take a clip</h2>
+<h3>Select</h3>
+<p>Drag across the waveform, or press <kbd>I</kbd> and <kbd>O</kbd> to set the start and end. Drag the edges to adjust them, even while looping. Double-click selects the whole file.</p>
+<h3>Drag into a DAW or Finder</h3>
+<p>Drag the colored tab above the selection, or the <strong>Drag clip</strong> button. The clip is first written to your clips folder, and it stays there, because some DAWs keep using the file where it is. The default folder is <strong>WAV PLAYER Clips</strong> in Music. You can change it in Settings. A very long clip takes a moment to prepare, so keep holding the mouse button. The bottom line says so while it works.</p>
+<h3>Save</h3>
+<p>Press <kbd>⌘E</kbd> to choose the format, bit depth, sample rate, channels and normalizing. MP3 offers constant bit rates up to 320 kbps, and VBR V0 and V2. MP3 holds one or two channels at up to 48 kHz, so larger files are folded down or resampled, and the window says so.</p>
+<p>With no edits on, a clip saved at the source format has exactly the same samples as the original. A clip cut from a Broadcast WAV gets a corrected timestamp, so you can spot it to its original time.</p>
+
+<h2 id="edit">Edit</h2>
+<ul>
+<li>You hear gain, pitch, speed and fades at once. Nothing is written until you save or drag.</li>
+<li>While edits are on, the edit bar is colored, and clips include them. They stay on when you move to another file.</li>
+<li><strong>Linked</strong> makes pitch and speed move together, like tape.</li>
+<li>Fade lengths are the lengths you hear.</li>
+<li><strong>Reset</strong> turns everything off.</li>
+</ul>
+<p>The loudness readout shows integrated loudness, short-term maximum, loudness range and true peak. It measures the original file, not your current edits.</p>
+
+<h2 id="metadata">Metadata</h2>
+<p>WAV PLAYER shows BWF, iXML, LIST INFO and UCS fields. You can edit them in WAV, BWF and RF64 files.</p>
+<ol>
+<li>Select one or more WAV files and choose <strong>Edit, Edit Metadata</strong>.</li>
+<li>Change the fields, and preview every change before it is written.</li>
+<li>Write the changes. To take them back, choose <strong>Edit, Undo Metadata Edit</strong>. This works after quitting too.</li>
+</ol>
+<p>For each file, the app writes a complete new copy, checks that the audio is identical, and only then replaces the original. It keeps metadata it doesn't understand. Read-only and damaged files are left alone and listed.</p>
+
+<h2 id="search">Search and index</h2>
+<p>Press <kbd>⌘F</kbd> and type to filter by name and metadata. The search also looks in subfolders.</p>
+<p>For large libraries, you can add folders to an index in <strong>Settings, Index</strong>. It is optional, nothing is indexed until you ask, and you can delete it at any time.</p>
+
+<h2 id="mini">Mini player</h2>
+<p>Press <kbd>⌃⌥W</kbd> in any app for a small player that follows the file you select in Finder. You can play, loop, select and drag out from it. macOS asks for permission to control Finder the first time. The rest of the app works without it.</p>
+
+<h2 id="output">Output and surround</h2>
+<ul>
+<li>Choose a device in the toolbar. It is separate from the Mac's own sound output.</li>
+<li>Surround and polyphonic files play channel by channel to the outputs. To hear them in stereo, choose <strong>Fold down to stereo</strong> in Settings.</li>
+<li>Sample-rate matching is off by default. When it is on, WAV PLAYER never changes a device that another app is using. It resamples instead, and says so.</li>
+</ul>
+
+<h2 id="formats">Formats</h2>
+<div class="scroll"><table>
+<tr><th>Format</th><th>Play</th><th>Save clips and edits</th><th>Edit metadata</th></tr>
+<tr><td>WAV, BWF, RF64</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>AIFF</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td>CAF</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td>FLAC</td><td>Yes</td><td>Yes, up to 8 channels</td><td>No</td></tr>
+<tr><td>Apple Lossless</td><td>Yes</td><td>Yes, up to 8 channels</td><td>No</td></tr>
+<tr><td>AAC</td><td>Yes</td><td>Yes, mono or stereo</td><td>No</td></tr>
+<tr><td>MP3</td><td>Yes</td><td>Yes, mono or stereo</td><td>No</td></tr>
+</table></div>
+<p>WAV PLAYER handles 16, 24 and 32-bit integer and 32-bit float, up to 192 kHz and at least 16 channels.</p>
+
+<h2 id="shortcuts">Shortcuts</h2>
+<p>You can change all of these in <strong>Settings, Shortcuts</strong>.</p>
+<div class="scroll"><table>
+<tr><th>Key</th><th>Action</th></tr>
+<tr><td><kbd>Space</kbd></td><td>Play or pause</td></tr>
+<tr><td><kbd>Return</kbd></td><td>Play from the start</td></tr>
+<tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>Previous or next file</td></tr>
+<tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Nudge the playhead</td></tr>
+<tr><td><kbd>I</kbd> <kbd>O</kbd></td><td>Set the selection start or end</td></tr>
+<tr><td><kbd>Esc</kbd></td><td>Clear the selection</td></tr>
+<tr><td><kbd>L</kbd></td><td>Loop on or off</td></tr>
+<tr><td><kbd>A</kbd></td><td>Auto-advance on or off</td></tr>
+<tr><td><kbd>⌘E</kbd></td><td>Save as a new file</td></tr>
+<tr><td><kbd>⌘F</kbd></td><td>Filter or search</td></tr>
+<tr><td><kbd>⌘↑</kbd></td><td>Go up one folder</td></tr>
+<tr><td><kbd>⌘R</kbd></td><td>Refresh the folder</td></tr>
+<tr><td><kbd>⌘=</kbd> <kbd>⌘-</kbd></td><td>Zoom in or out</td></tr>
+<tr><td><kbd>⌘0</kbd></td><td>Zoom to the whole file</td></tr>
+<tr><td><kbd>⌘9</kbd></td><td>Zoom to the selection</td></tr>
+<tr><td><kbd>⌥⌘R</kbd></td><td>Reset all edits</td></tr>
+<tr><td><kbd>⌃⌥W</kbd></td><td>Show or hide the mini player, in any app</td></tr>
+</table></div>
+
+<h2 id="trouble">Troubleshooting</h2>
+<h3>macOS says it could not verify an audio file</h3>
+<p>This can happen when another app has marked the file as quarantined, and the file is set to always open in an app that isn't the default. Click <strong>Done</strong>, not Move to Trash. Then go to <strong>Settings, Finder</strong> and make WAV PLAYER the default for that type, or open the file from inside WAV PLAYER.</p>
+<h3>No sound</h3>
+<p>Check the device in the toolbar, then the volume, then whether a channel is muted or soloed.</p>
+<h3>The mini player doesn't follow Finder</h3>
+<p>Open System Settings, <strong>Privacy &amp; Security, Automation</strong>, and allow WAV PLAYER to control Finder.</p>
+<h3>Finder ignores a dropped clip</h3>
+<p>Finder's gallery view ignores drops on its large preview. Use list or icon view.</p>
+
+<h2 id="beta">Beta testing</h2>
+<p>This is pre-release software. Please start with copies of a few files, not your real library, and don't rely on it for work you can't redo.</p>
+<h3>Not tested yet</h3>
+<p>These are where your reports help most:</p>
+<ul>
+<li>Dragging clips into Nuendo, Pro Tools, REAPER and other DAWs, and spotting them by timestamp</li>
+<li>Surround files on real multichannel outputs</li>
+<li>A real Intel Mac, and macOS 14 or 15. Development was on macOS 26</li>
+<li>Network drives, and online-only Dropbox or iCloud files</li>
+<li>The mini player following Finder</li>
+</ul>
+<h3>Send feedback</h3>
+<p>Email <a href="mailto:info@thewavlab.com?subject=WAV%20PLAYER%20beta">info@thewavlab.com</a> with:</p>
+<ul>
+<li>What you did, what you expected, and what happened</li>
+<li>The version, from <strong>WAV PLAYER, About</strong></li>
+<li>Your Mac model and macOS version</li>
+<li>Your audio interface and DAW, if they matter</li>
+<li>The file's format, sample rate, bit depth and channel count</li>
+</ul>
+<p>If the app quit by itself, open Console, choose Crash Reports, and attach the newest <code>WAVPlayer</code> report. Please don't send client audio.</p>
+
+<h2 id="privacy">Privacy and files</h2>
+<p>WAV PLAYER has no account and no tracking, and it makes no internet connections of its own. Your audio stays on your Mac.</p>
+<div class="scroll"><table>
+<tr><th>Item</th><th>Where</th></tr>
+<tr><td>Clips</td><td><code>~/Music/WAV PLAYER Clips</code>, or the folder you chose. The app never deletes from it</td></tr>
+<tr><td>Undo history and index</td><td><code>~/Library/Application Support/WAV PLAYER</code></td></tr>
+<tr><td>Waveform overviews</td><td><code>~/Library/Caches/com.thewavlab.wavplayer</code>. Safe to delete</td></tr>
+</table></div>
+
+<h2 id="remove">Uninstall</h2>
+<p>Quit WAV PLAYER and drag it from Applications to the Trash. You can also delete the Application Support and Caches folders listed above. Deleting the first removes your metadata undo history. Your clips stay in Music.</p>
+
+<h2 id="credits">Credits</h2>
+<p>WAV PLAYER uses LAME (LGPL) for MP3 encoding, and libebur128, GRDB, and Signalsmith Stretch and Linear (MIT). LAME is a separate library inside the app, and its complete source is included at <code>Contents/Resources/lame-4.1.tar.gz</code>. The full notices are in <strong>WAV PLAYER, About</strong>.</p>
+<p>© 2026 Sounds Like Joe LLC.</p>
+</main>
+</div>
+</body>
+</html>
