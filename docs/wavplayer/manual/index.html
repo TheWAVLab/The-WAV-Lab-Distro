@@ -42,17 +42,19 @@ li{margin:4px 0}
 </ol></nav>
 <main>
 <h1>WAV PLAYER User Manual</h1>
-<p class="version">Version 0.1.0 public beta. 26 December 2026.</p>
+<p class="version">Version 0.1.1 public beta. 26 December 2026.</p>
 <p>WAV PLAYER is a small, fast, free Mac audio player for sound designers, post editors, composers, field recordists and engineers. Point it at a folder, listen, take the piece you need, and move on. There is no import step and no library to maintain.</p>
 
 <h2 id="install">Install</h2>
 <p>You need macOS 14 or later, on Apple silicon or Intel. Intel support is in beta.</p>
 <ol>
-<li>Download <code>WAV-PLAYER-0.1.0.dmg</code> from the <a href="https://github.com/TheWAVLab/The-WAV-Lab-Distro/releases/tag/wavplayer-v0.1.0">WAV PLAYER release page</a>.</li>
+<li>Download <code>WAV-PLAYER-0.1.1.dmg</code> from the <a href="https://github.com/TheWAVLab/The-WAV-Lab-Distro/releases/tag/wavplayer-v0.1.1">WAV PLAYER release page</a>.</li>
 <li>Open it, and drag <strong>WAV PLAYER</strong> to Applications.</li>
 <li>Open the app from Applications. macOS asks once whether to open an app from the internet. Click Open.</li>
 </ol>
-<p>To update, quit WAV PLAYER, install the new version the same way, and choose Replace. Your settings and clips are kept. The app doesn't check for updates, so look at the <a href="https://github.com/TheWAVLab/The-WAV-Lab-Distro/releases">releases page</a> for new versions.</p>
+<p>To update, quit WAV PLAYER, install the new version the same way, and choose Replace. Your settings and clips are kept. To see whether there is a newer version, choose WAV PLAYER, About WAV PLAYER, and click <strong>Check for Updates</strong>. The app checks only when you click.</p>
+<h3>Folder access</h3>
+<p>macOS guards Desktop, Documents, Downloads and cloud folders such as Dropbox and iCloud Drive. The first time you open one, WAV PLAYER shows an <strong>Allow</strong> button in place of the file list. Click it, confirm the folder, and it opens from then on with no more questions. The welcome screen lets you allow your sound folders up front. To open every folder without being asked, choose <strong>Allow All Folders</strong>, which takes you to Full Disk Access in System Settings. You can change either choice in Settings, Folders.</p>
 
 <h2 id="start">Quick start</h2>
 <ol>
@@ -61,13 +63,17 @@ li{margin:4px 0}
 <li>Drag across the waveform to select the part you want. Press <kbd>L</kbd> to loop it.</li>
 <li>Drag the colored tab above the selection into your DAW or Finder.</li>
 </ol>
-<div class="note"><strong>Your originals are safe.</strong> Every audio edit makes a new file, and no existing file is replaced. Only metadata edits write to an original, and you can undo them.</div>
+<div class="note"><strong>Your originals are safe.</strong> Every audio edit makes a new file, and no existing file is replaced. Only metadata edits write inside an original, and you can undo them. Rename and Move to Trash act on a file only when you choose them.</div>
 
 <h2 id="browse">Browse</h2>
 <ul>
 <li>Choose a folder in the sidebar, or drop a file or folder on the window. Right-click a folder to make it a favorite.</li>
 <li>To move up, click the up arrow beside the folder path, or press <kbd>⌘↑</kbd>. Click any name in the path to jump there. If the path is too long, the first folders are under "…".</li>
-<li>The sidebar follows the open folder. The folder you just left is bold.</li>
+<li>The sidebar stays as you left it. A branch opens only when you click its arrow. Dropbox, iCloud Drive and your drives are listed under Places.</li>
+<li>Folders inside the open folder are listed above its files. Double-click one, or select it and press <kbd>Return</kbd>, to go in. After going up, the folder you came from is selected.</li>
+<li>Folders you opened lately are under File, Open Recent.</li>
+<li>Right-click a file to <strong>Rename</strong> it or <strong>Move to Trash</strong>. A rename never replaces another file. The Trash keeps the file until you empty it, and nothing is deleted for good. <kbd>⌘⌫</kbd> also moves the selected files to the Trash, after asking.</li>
+<li>Rest the pointer on a button to see its name, its shortcut and what it does. You can turn these tips off in Settings, Playback.</li>
 <li>Turn on <strong>Include subfolders</strong> to list everything below the open folder. It turns itself off if you go up to your Home folder or above.</li>
 <li>Network folders don't report every change. Press <kbd>⌘R</kbd> to read them again.</li>
 <li>Files that are only in Dropbox or iCloud show "Online". They download when you play them.</li>
@@ -92,6 +98,7 @@ li{margin:4px 0}
 <h2 id="clips">Take a clip</h2>
 <h3>Select</h3>
 <p>Drag across the waveform, or press <kbd>I</kbd> and <kbd>O</kbd> to set the start and end. Drag the edges to adjust them, even while looping. Double-click selects the whole file.</p>
+<p>For loops and clips without a click, turn on Playback, <strong>Snap Selection to Zero Crossing</strong>. Each edge then moves, by 50 ms at most, to the nearest point where the sound rises through zero. In stereo and surround files all channels are cut at the same place, so one channel alone may not be exactly at zero.</p>
 <h3>Drag into a DAW or Finder</h3>
 <p>Drag the colored tab above the selection, or the <strong>Drag clip</strong> button. The clip is first written to your clips folder, and it stays there, because some DAWs keep using the file where it is. The default folder is <strong>WAV PLAYER Clips</strong> in Music. You can change it in Settings. A very long clip takes a moment to prepare, so keep holding the mouse button. The bottom line says so while it works.</p>
 <h3>Save</h3>
@@ -160,6 +167,7 @@ li{margin:4px 0}
 <tr><td><kbd>⌘F</kbd></td><td>Filter or search</td></tr>
 <tr><td><kbd>⌘↑</kbd></td><td>Go up one folder</td></tr>
 <tr><td><kbd>⌘R</kbd></td><td>Refresh the folder</td></tr>
+<tr><td><kbd>⌘⌫</kbd></td><td>Move the selected files to the Trash</td></tr>
 <tr><td><kbd>⌘=</kbd> <kbd>⌘-</kbd></td><td>Zoom in or out</td></tr>
 <tr><td><kbd>⌘0</kbd></td><td>Zoom to the whole file</td></tr>
 <tr><td><kbd>⌘9</kbd></td><td>Zoom to the selection</td></tr>
@@ -168,6 +176,8 @@ li{margin:4px 0}
 </table></div>
 
 <h2 id="trouble">Troubleshooting</h2>
+<h3>A folder shows "hasn't been opened in WAV PLAYER yet"</h3>
+<p>macOS guards that folder. Click Allow and confirm the folder once. If it says macOS is blocking the folder, access was refused at some point: choosing the folder with Allow puts that right.</p>
 <h3>macOS says it could not verify an audio file</h3>
 <p>This can happen when another app has marked the file as quarantined, and the file is set to always open in an app that isn't the default. Click <strong>Done</strong>, not Move to Trash. Then go to <strong>Settings, Finder</strong> and make WAV PLAYER the default for that type, or open the file from inside WAV PLAYER.</p>
 <h3>No sound</h3>
@@ -186,6 +196,8 @@ li{margin:4px 0}
 <li>Surround files on real multichannel outputs</li>
 <li>A real Intel Mac, and macOS 14 or 15. Development was on macOS 26</li>
 <li>Network drives, and online-only Dropbox or iCloud files</li>
+<li>Folder access on a Mac that has never run WAV PLAYER, and on external and network drives</li>
+<li>Snap Selection to Zero Crossing on stereo and surround material</li>
 <li>The mini player following Finder</li>
 </ul>
 <h3>Send feedback</h3>
@@ -200,7 +212,7 @@ li{margin:4px 0}
 <p>If the app quit by itself, open Console, choose Crash Reports, and attach the newest <code>WAVPlayer</code> report. Please don't send client audio.</p>
 
 <h2 id="privacy">Privacy and files</h2>
-<p>WAV PLAYER has no account and no tracking, and it makes no internet connections of its own. Your audio stays on your Mac.</p>
+<p>WAV PLAYER has no account and no tracking, and it connects to the internet only when you click Check for Updates, which asks GitHub for the list of releases. Your audio stays on your Mac.</p>
 <div class="scroll"><table>
 <tr><th>Item</th><th>Where</th></tr>
 <tr><td>Clips</td><td><code>~/Music/WAV PLAYER Clips</code>, or the folder you chose. The app never deletes from it</td></tr>
