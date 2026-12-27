@@ -60,7 +60,7 @@ folder, listen, select the piece you need, and drag it into your DAW. No import 
 - Free · public beta. Feedback: info@thewavlab.com
 - macOS 14 or later, Apple Silicon and Intel (Intel support is in beta)
 - Installer is signed and notarized (Apple Developer ID)
-- Never connects to the internet
+- Connects to the internet only when you click Check for Updates
 - Downloads: releases tagged `wavplayer-v<version>`
 - **[User manual](https://thewavlab.github.io/The-WAV-Lab-Distro/wavplayer/manual/)**: read it online, with a guide for beta testers
 
